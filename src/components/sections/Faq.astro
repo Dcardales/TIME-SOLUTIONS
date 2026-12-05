@@ -1,0 +1,21 @@
+---
+import { Plus, Minus } from '@lucide/astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+import { faq } from '../../data/faq';
+---
+<section class="section faq" id="preguntas" aria-labelledby="faq-title">
+  <div class="shell faq-grid">
+    <SectionTitle label="Antes de cotizar" title="Preguntas frecuentes" id="faq-title" />
+    <div class="faq-list">
+      {faq.map(({ question, answer }) => (
+        <details name="preguntas">
+          <summary>{question}
+            <Plus class="faq-plus" size={20} aria-hidden="true" />
+            <Minus class="faq-minus" size={20} aria-hidden="true" />
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

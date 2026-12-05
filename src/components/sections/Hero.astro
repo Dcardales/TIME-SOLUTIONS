@@ -1,0 +1,25 @@
+---
+import { MessageCircle, ChevronDown } from '@lucide/astro';
+import { asset } from '../../utils/assets';
+import { site } from '../../config/site';
+---
+<section class="hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
+  <div class="hero-art">
+    <img
+      src={asset('images/hero-1100.webp')}
+      srcset={`${asset('images/hero-640.webp')} 640w, ${asset('images/hero-1100.webp')} 1100w`}
+      sizes="(min-width: 64rem) 59vw, (min-width: 48rem) 52vw, 100vw"
+      width="1100" height="733" alt="Soldadura de precisión sobre un circuito electrónico"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="shell hero-content">
+    <p class="eyebrow">Servicio técnico especializado</p>
+    <h1 id="hero-title">Soluciones electrónicas <span>que hacen la diferencia.</span></h1>
+    <p class="hero-copy">{site.description}</p>
+    <div class="hero-actions">
+      <a class="button button-gold" href="#contacto"><MessageCircle size={19} /> Solicitar cotización</a>
+      <a class="button button-outline" href="#servicios"><ChevronDown size={19} /> Conocer nuestros servicios</a>
+    </div>
+  </div>
+</section>

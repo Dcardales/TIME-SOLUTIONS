@@ -1,0 +1,7 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { whatsapp } from '../../config/contact';
+---
+{whatsapp && <a class="whatsapp-float" href={whatsapp} aria-label="Escribir a TIME SOLUTIONS por WhatsApp">
+  <MessageCircle size={28} aria-hidden="true" />
+</a>}

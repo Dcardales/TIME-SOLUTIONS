@@ -1,0 +1,12 @@
+---
+import { site } from '../../config/site';
+import { asset } from '../../utils/assets';
+---
+<a class="brand" href="#inicio">
+  <img src={asset('images/logo-128.webp')} width="52" height="52" alt="" />
+  <span>
+    <strong>{site.name}</strong>
+    <small>{site.tagline}</small>
+  </span>
+  <span class="sr-only">Inicio</span>
+</a>

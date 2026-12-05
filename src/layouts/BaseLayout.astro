@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/space-grotesk/wght.css';
+import '../styles/global.css';
+import { site } from '../config/site';
+import { services } from '../data/services';
+import { asset } from '../utils/assets';
+const title = `${site.name} | Electrónica y Multiservicios`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const shareImage = Astro.site ? new URL(asset('images/hero-1100.webp'), Astro.site) : undefined;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.name,
+  description: site.description,
+  ...(canonical ? { url: canonical.href, logo: new URL(asset('images/logo.png'), canonical).href } : {}),
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.email ? { email: site.email } : {}),
+  ...(site.coverage ? { areaServed: site.coverage } : {}),
+  ...(site.city || site.address ? { address: {
+    '@type': 'PostalAddress',
+    ...(site.city ? { addressLocality: site.city } : {}),
+    ...(site.address ? { streetAddress: site.address } : {}),
+  } } : {}),
+  ...(site.socials.length ? { sameAs: site.socials.map(({ url }) => url) } : {}),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios técnicos',
+    itemListElement: services.map(({ title, description }) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: title, description },
+    })),
+  },
+};
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080808" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <link rel="icon" href={asset('favicon.png')} type="image/png" />
+    {canonical ? <link rel="canonical" href={canonical.href} /> : <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    {canonical && <meta property="og:url" content={canonical.href} />}
+    {shareImage && <meta property="og:image" content={shareImage.href} />}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <slot />
+  </body>
+</html>

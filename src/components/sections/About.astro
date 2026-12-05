@@ -1,0 +1,26 @@
+---
+import { CircleCheck } from '@lucide/astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+import { asset } from '../../utils/assets';
+---
+<section class="section about" id="nosotros" aria-labelledby="about-title" tabindex="-1">
+  <div class="shell about-grid">
+    <figure>
+      <img src={asset('images/workbench-900.webp')}
+        srcset={`${asset('images/workbench-480.webp')} 480w, ${asset('images/workbench-900.webp')} 900w`}
+        sizes="(min-width: 64rem) 45vw, 100vw" width="900" height="600"
+        alt="Banco de electrónica con herramientas y equipos de medición" loading="lazy" decoding="async" />
+      <figcaption>Imagen ilustrativa de un banco de electrónica</figcaption>
+    </figure>
+    <div class="about-copy">
+      <SectionTitle label="Sobre TIME SOLUTIONS" title="Cada solución empieza por entender la falla" id="about-title" />
+      <p>Somos un negocio de electrónica y multiservicios. Ayudamos a hogares y negocios con el diagnóstico, la reparación y el mantenimiento de sus equipos, así como con la instalación de sistemas de seguridad.</p>
+      <ul>
+        <li><CircleCheck size={19} aria-hidden="true" /> Escuchamos lo que necesitas.</li>
+        <li><CircleCheck size={19} aria-hidden="true" /> Revisamos el equipo o los requerimientos de la instalación.</li>
+        <li><CircleCheck size={19} aria-hidden="true" /> Te explicamos las opciones antes de acordar el trabajo.</li>
+      </ul>
+      <a class="button button-outline" href="#contacto">Conversemos sobre tu caso</a>
+    </div>
+  </div>
+</section>

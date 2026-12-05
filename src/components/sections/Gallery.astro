@@ -1,0 +1,20 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import { gallery } from '../../data/gallery';
+import { asset } from '../../utils/assets';
+---
+{gallery.length > 0 && (
+  <section class="section" id="trabajos" aria-labelledby="gallery-title" tabindex="-1">
+    <div class="shell">
+      <SectionTitle label="Galería" title="Trabajos realizados" id="gallery-title" />
+      <div class="service-grid">
+        {gallery.map(({ src, alt, caption, width, height }) => (
+          <figure class="work-photo">
+            <img src={asset(src)} {alt} {width} {height} loading="lazy" decoding="async" />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

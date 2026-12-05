@@ -1,0 +1,76 @@
+---
+import { MessageCircle, Info, ChevronDown } from '@lucide/astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+import { contactItems, number } from '../../config/contact';
+import { site } from '../../config/site';
+import { services } from '../../data/services';
+---
+<section class="section contact" id="contacto" aria-labelledby="contact-title" tabindex="-1">
+  <div class="shell contact-grid">
+    <div>
+      <SectionTitle label="Contacto" title="Cuéntanos qué necesitas" id="contact-title"
+        description="Comparte el tipo de servicio y los detalles de tu equipo o instalación para orientar la cotización." />
+      {(contactItems.length > 0 || site.socials.length > 0) && (
+        <dl class="contact-details">
+          {contactItems.map(({ label, text, href }) => (
+            <div><dt>{label}</dt><dd>{href ? <a href={href}>{text}</a> : text}</dd></div>
+          ))}
+          {site.socials.map(({ label, url }) => <div><dt>{label}</dt><dd><a href={url}>Visitar perfil</a></dd></div>)}
+        </dl>
+      )}
+      {number && <p class="privacy-note">Tus datos solo se incluyen en el mensaje que revisas en WhatsApp.</p>}
+    </div>
+    <form class="quote-form" data-number={number} aria-labelledby="quote-title">
+      <h3 id="quote-title">Solicitud de cotización</h3>
+      {!number && (
+        <p id="quote-unavailable" class="status-note"><Info size={20} aria-hidden="true" /> El canal de WhatsApp aún está pendiente de habilitación.</p>
+      )}
+      {number && <noscript><p class="status-note">Para usar el formulario, habilita JavaScript o abre WhatsApp con el enlace de contacto.</p></noscript>}
+      <fieldset disabled={!number} aria-describedby={number ? undefined : 'quote-unavailable'}>
+        <label for="quote-name">Nombre</label>
+        <input id="quote-name" name="name" autocomplete="name" required maxlength="100" placeholder="Tu nombre" />
+        <label for="quote-service">Servicio requerido</label>
+        <div class="select-wrap">
+          <select id="quote-service" name="service" required>
+            <option value="" disabled selected>Selecciona un servicio</option>
+            {services.map(({ title }) => <option value={title}>{title}</option>)}
+          </select>
+          <ChevronDown size={18} aria-hidden="true" />
+        </div>
+        <label for="quote-details">Descripción del problema</label>
+        <textarea id="quote-details" name="details" rows="4" required maxlength="800"
+          placeholder="Describe la falla o lo que necesitas instalar."></textarea>
+        <button class="button button-gold" type="submit" disabled>
+          <MessageCircle size={19} aria-hidden="true" /> Enviar a WhatsApp
+        </button>
+      </fieldset>
+    </form>
+  </div>
+</section>
+<script>
+  import { quoteMessage, whatsappNumber, whatsappUrl } from '../../utils/whatsapp';
+
+  const form = document.querySelector<HTMLFormElement>('.quote-form');
+  const name = form?.querySelector<HTMLInputElement>('#quote-name');
+  const service = form?.querySelector<HTMLSelectElement>('#quote-service');
+  const details = form?.querySelector<HTMLTextAreaElement>('#quote-details');
+  const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const number = whatsappNumber(form?.dataset.number);
+
+  if (form && name && service && details && submit && number) {
+    for (const field of [name, details]) {
+      field.addEventListener('input', () => field.setCustomValidity(''));
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      name.setCustomValidity(name.value.trim() ? '' : 'Escribe tu nombre.');
+      details.setCustomValidity(details.value.trim() ? '' : 'Describe el problema o la instalación.');
+      if (!form.reportValidity()) return;
+      const url = whatsappUrl(number, quoteMessage(name.value.trim(), service.value, details.value.trim()));
+      if (url) window.location.assign(url);
+    });
+
+    submit.disabled = false;
+  }
+</script>

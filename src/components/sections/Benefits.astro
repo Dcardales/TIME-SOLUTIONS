@@ -1,0 +1,16 @@
+---
+import { Headset, ScanLine, SlidersHorizontal, BadgeCheck } from '@lucide/astro';
+const benefits = [
+  { icon: Headset, label: 'Atención personalizada' },
+  { icon: ScanLine, label: 'Diagnóstico especializado' },
+  { icon: SlidersHorizontal, label: 'Soluciones a tu medida' },
+  { icon: BadgeCheck, label: 'Compromiso con la calidad' },
+];
+---
+<section class="benefits" aria-label="Características del servicio">
+  <ul class="shell benefits-grid">
+    {benefits.map(({ icon: Icon, label }) => (
+      <li><Icon size={25} stroke-width={1.6} aria-hidden="true" /><span>{label}</span></li>
+    ))}
+  </ul>
+</section>

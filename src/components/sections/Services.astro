@@ -1,0 +1,14 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import ServiceCard from '../ui/ServiceCard.astro';
+import { services } from '../../data/services';
+---
+<section class="section services" id="servicios" aria-labelledby="services-title" tabindex="-1">
+  <div class="shell">
+    <SectionTitle label="Nuestros servicios" title="Reparación, mantenimiento y seguridad" id="services-title"
+      description="Desde una falla en tu televisor hasta la instalación de cámaras para tu negocio." />
+    <div class="service-grid">
+      {services.map((service) => <ServiceCard {service} />)}
+    </div>
+  </div>
+</section>

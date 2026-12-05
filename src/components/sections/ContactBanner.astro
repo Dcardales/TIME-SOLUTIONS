@@ -1,0 +1,16 @@
+---
+import { MessageCircle, Cpu } from '@lucide/astro';
+import { whatsapp } from '../../config/contact';
+---
+<section class="contact-banner" aria-labelledby="banner-title">
+  <div class="shell banner-inner">
+    <Cpu class="banner-icon" size={48} stroke-width={1.2} aria-hidden="true" />
+    <div>
+      <h2 id="banner-title">¿Necesitas reparar un equipo electrónico o instalar cámaras de seguridad?</h2>
+      <p>Contacta con TIME SOLUTIONS y cuéntanos qué necesitas.</p>
+    </div>
+    <a class="button button-black" href={whatsapp ?? '#contacto'}>
+      <MessageCircle size={19} /> {whatsapp ? 'Escribir por WhatsApp' : 'Ver opciones de contacto'}
+    </a>
+  </div>
+</section>

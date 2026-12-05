@@ -1,0 +1,74 @@
+---
+import { Clock3, MapPin, Menu, X, MessageCircle, Phone, ExternalLink } from '@lucide/astro';
+import Brand from '../ui/Brand.astro';
+import { site } from '../../config/site';
+import { contactItems, whatsapp } from '../../config/contact';
+import { gallery } from '../../data/gallery';
+const phone = contactItems.find(({ label }) => label === 'Teléfono');
+const links = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'servicios', label: 'Servicios' },
+  { id: 'nosotros', label: 'Nosotros' },
+  ...(gallery.length ? [{ id: 'trabajos', label: 'Trabajos realizados' }] : []),
+  { id: 'contacto', label: 'Contacto' },
+];
+---
+{(site.city || site.coverage || site.hours || phone || whatsapp || site.socials.length > 0) &&
+  <div class="top-bar">
+    <div class="shell top-bar-inner">
+      {(site.city || site.coverage) && <span><MapPin size={15} />{site.city ?? site.coverage}</span>}
+      {site.hours && <span class="top-secondary"><Clock3 size={15} />{site.hours}</span>}
+      {phone && <a href={phone.href}><Phone size={15} />{phone.text}</a>}
+      {whatsapp && <a href={whatsapp}><MessageCircle size={15} />WhatsApp</a>}
+      {site.socials.map(({ label, url }) => <a class="top-secondary" href={url}><ExternalLink size={15} />{label}</a>)}
+    </div>
+  </div>
+}
+<header class="site-header">
+  <div class="shell header-inner">
+    <Brand />
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      {links.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+    <a class="button button-gold desktop-cta" href="#contacto"><MessageCircle size={18} /> Cotizar servicio</a>
+    <details class="mobile-menu">
+      <summary aria-label="Menú de navegación" aria-controls="mobile-navigation">
+        <Menu class="menu-open" aria-hidden="true" />
+        <X class="menu-close" aria-hidden="true" />
+      </summary>
+      <nav id="mobile-navigation" aria-label="Navegación móvil">
+        {links.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+        <a class="button button-gold" href="#contacto">Cotizar servicio</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  const toggle = menu?.querySelector('summary');
+
+  menu?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    menu.open = false;
+    document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      toggle?.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+
+  matchMedia('(min-width: 64rem)').addEventListener('change', () => {
+    if (menu) menu.open = false;
+  });
+</script>

@@ -1,0 +1,86 @@
+{
+  "runs": [
+    {
+      "scenario": "demostracion-sin-url-publica",
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-05T02:31:44.340Z",
+      "requestedUrl": "http://127.0.0.1:4713/",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 85,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 905.3345948744322,
+          "unit": "millisecond"
+        },
+        "largest-contentful-paint": {
+          "value": 2255.3345948744322,
+          "unit": "millisecond"
+        },
+        "speed-index": {
+          "value": 1567.9616210390664,
+          "unit": "millisecond"
+        },
+        "total-blocking-time": {
+          "value": 531.3327025627838,
+          "unit": "millisecond"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "unit": "unitless"
+        },
+        "total-byte-weight": {
+          "value": 363361,
+          "unit": "byte"
+        }
+      }
+    },
+    {
+      "scenario": "subruta-con-url-publica-simulada",
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-05T02:31:27.430Z",
+      "requestedUrl": "http://127.0.0.1:4714/time-solutions-web/",
+      "formFactor": "mobile",
+      "throttlingMethod": "simulate",
+      "hostUserAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "scores": {
+        "performance": 87,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 905.8821270638018,
+          "unit": "millisecond"
+        },
+        "largest-contentful-paint": {
+          "value": 1655.8821270638018,
+          "unit": "millisecond"
+        },
+        "speed-index": {
+          "value": 1667.4648017925242,
+          "unit": "millisecond"
+        },
+        "total-blocking-time": {
+          "value": 505.0589364680991,
+          "unit": "millisecond"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "unit": "unitless"
+        },
+        "total-byte-weight": {
+          "value": 366433,
+          "unit": "byte"
+        }
+      }
+    }
+  ]
+}

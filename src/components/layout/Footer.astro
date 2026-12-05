@@ -1,0 +1,42 @@
+---
+import Brand from '../ui/Brand.astro';
+import { site } from '../../config/site';
+import { contactItems } from '../../config/contact';
+import { gallery } from '../../data/gallery';
+import { services } from '../../data/services';
+---
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div>
+        <Brand />
+        <p>Reparación, mantenimiento y seguridad electrónica para hogares y negocios.</p>
+      </div>
+      <nav aria-label="Navegación del pie de página">
+        <h2>Explora</h2>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        {gallery.length > 0 && <a href="#trabajos">Trabajos realizados</a>}
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <nav aria-label="Servicios principales">
+        <h2>Servicios principales</h2>
+        {services.slice(0, 4).map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+      </nav>
+      {(contactItems.length > 0 || site.socials.length > 0) &&
+        <div>
+          <h2>Datos de contacto</h2>
+          {contactItems.map(({ label, text, href }) => href
+            ? <a href={href}>{label} · {text}</a>
+            : <p>{label} · {text}</p>)}
+          {site.socials.map(({ label, url }) => <a href={url}>{label}</a>)}
+        </div>
+      }
+    </div>
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
+      <a href="#inicio">Volver al inicio</a>
+    </div>
+  </div>
+</footer>
