@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site } from '../config/site';
 import { services } from '../data/services';
+import { images } from '../config/images';
 import { asset } from '../utils/assets';
 interface Props {
   title?: string;
@@ -10,7 +11,7 @@ interface Props {
 
 const { title = `${site.name} | Electrónica y Multiservicios`, description = site.description } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const shareImage = Astro.site ? new URL(asset('images/hero-1100.webp'), Astro.site) : undefined;
+const shareImage = Astro.site ? new URL(asset(images.hero.desktop.main.path), Astro.site) : undefined;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',

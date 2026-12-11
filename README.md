@@ -88,3 +88,30 @@ GitHub Pages es el destino de demostración técnica. Revisa las condiciones del
 ## Estado de la entrega
 
 Quedan pendientes el consentimiento para publicar el WhatsApp personal del propietario, el contenido auténtico del portafolio y la confirmación de los demás datos comerciales. La revisión se realizó en navegadores automatizados. El [informe de implementación](docs/implementation-report.md) reúne los resultados y las limitaciones de la entrega inicial.
+
+## Cambiar las fotografías del sitio
+
+Edita [src/config/images.ts](src/config/images.ts) y coloca las variantes WebP en `public/images/`. Las rutas de la configuración son relativas a `public/` y `asset()` les añade la base cuando el sitio se publica bajo `/TIME-SOLUTIONS/`.
+
+- **Hero.** Actualiza `hero.desktop` y `hero.mobile`. Cada encuadre tiene una variante `small` y otra `main`. Registra el nombre, el ancho y el alto reales de cada archivo. Ajusta `position` con un valor CSS de `object-position` y describe la acción en `hero.alt`. La variante principal de escritorio también se usa al compartir el sitio.
+- **Nosotros.** Actualiza las dos variantes de `about`, el texto alternativo y el pie. Describe el equipo visible y usa un pie ilustrativo mientras el propietario no confirme la procedencia.
+- **Servicios.** Actualiza la entrada del servicio en `images.services`. Las tarjetas se muestran en un formato aproximado de 2,05:1. Mantén las dimensiones reales, escribe un texto alternativo específico y ajusta `position` si hace falta mover el punto de encuadre.
+- **Fotografías nuevas.** Conserva la fuente intacta localmente en `public/images/originals/`. La carpeta está excluida de Git y de la salida estática. Confirma la autorización antes de publicar los originales o las variantes. Para registrar un trabajo en el portafolio, confirma autenticidad, autorización, tipo de servicio, problema, solución y resultado.
+- **Exportación.** Recorta antes de reducir, conserva las proporciones y exporta a WebP sin ampliar la fuente. Omite EXIF, XMP y otros metadatos innecesarios. Inspecciona etiquetas, números de serie y datos personales con el archivo al tamaño de publicación. Abre el sitio con `SITE_BASE=/TIME-SOLUTIONS/` para comprobar las rutas, los recortes y el CTA en pantallas pequeñas.
+
+### Fotografías de marca
+
+| Fuente local | Variante publicable | Dimensiones (px) | Bytes |
+| --- | --- | --- | ---: |
+| Técnico reparando un televisor abierto.webp | hero-640.webp | 640 × 1095 | 135 418 |
+| Técnico reparando un televisor abierto.webp | hero-900.webp | 900 × 1540 | 220 204 |
+| Técnico reparando un televisor abierto.webp | hero-mobile-640.webp | 640 × 996 | 122 362 |
+| Técnico reparando un televisor abierto.webp | hero-mobile-900.webp | 900 × 1401 | 198 748 |
+| Banco Moderno de Reparación Electrónica.webp | workbench-480.webp | 480 × 320 | 33 670 |
+| Banco Moderno de Reparación Electrónica.webp | workbench-900.webp | 900 × 600 | 96 034 |
+| Reparación de TV con lupa y multímetro.webp | services/televisores.webp | 520 × 258 | 41 652 |
+| Instalación de cámaras de seguridad en casa.webp | services/cctv.webp | 520 × 258 | 15 238 |
+
+El hero conserva la composición vertical en el área de la fotografía. En escritorio se alinea a la derecha y se integra con el fondo oscuro mediante un degradado lateral. En móvil aparece debajo de los botones. El recorte de Nosotros centra los instrumentos y el panel de trabajo. La tarjeta de televisores se centra en las manos, las placas y el multímetro. La de CCTV usa el panel inferior derecho del collage, que se conserva completo en los originales locales.
+
+Las imágenes conservadas de electrónica, mantenimiento, diagnóstico y multiservicios miden 520 × 258 px y pesan 31 902, 24 158, 18 798 y 21 686 bytes, respectivamente.

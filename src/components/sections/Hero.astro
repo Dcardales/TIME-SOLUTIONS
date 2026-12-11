@@ -1,21 +1,23 @@
 ---
 import { MessageCircle, ChevronDown } from '@lucide/astro';
 import { asset } from '../../utils/assets';
+import { images, imageSrcset } from '../../config/images';
 import { site } from '../../config/site';
+const { desktop, mobile, alt } = images.hero;
 ---
 <section class="hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
-  <div class="hero-art">
+  <div class="hero-art" style={`--hero-desktop-position: ${desktop.position}; --hero-mobile-position: ${mobile.position}`}>
     <picture>
       <source
         media="(width < 48rem)"
-        srcset={`${asset('images/hero-mobile-640.webp')} 640w, ${asset('images/hero-mobile-960.webp')} 960w`}
-        sizes="100vw"
+        srcset={imageSrcset(mobile)}
+        sizes="(min-width: 24rem) 24rem, 100vw" width={mobile.main.width} height={mobile.main.height}
       />
       <img
-        src={asset('images/hero-1100.webp')}
-        srcset={`${asset('images/hero-640.webp')} 640w, ${asset('images/hero-1100.webp')} 1100w`}
-        sizes="(min-width: 64rem) 61vw, (min-width: 48rem) 58vw, 100vw"
-        width="1100" height="733" alt="Soldadura de precisión sobre un circuito electrónico"
+        src={asset(desktop.main.path)}
+        srcset={imageSrcset(desktop)}
+        sizes="(min-width: 64rem) 24rem, 20rem"
+        width={desktop.main.width} height={desktop.main.height} {alt}
         fetchpriority="high"
       />
     </picture>

@@ -2,14 +2,16 @@
 import { MessageCircle } from '@lucide/astro';
 import { number } from '../../config/contact';
 import type { services } from '../../data/services';
+import { images } from '../../config/images';
 import { asset } from '../../utils/assets';
 import { serviceMessage, whatsappUrl } from '../../utils/whatsapp';
 interface Props { service: (typeof services)[number] }
-const { id, title, description, icon: Icon, alt } = Astro.props.service;
+const { id, title, description, icon: Icon } = Astro.props.service;
+const { path, width, height, alt, position } = images.services[id];
 const inquiry = whatsappUrl(number, serviceMessage(title));
 ---
 <article class="service-card" id={id}>
-  <img src={asset(`images/services/${id}.webp`)} width="520" height="258" {alt} loading="lazy" decoding="async" />
+  <img src={asset(path)} {width} {height} style={{ objectPosition: position }} {alt} loading="lazy" decoding="async" />
   <div class="service-body">
     <span class="service-icon"><Icon size={22} stroke-width={1.8} aria-hidden="true" /></span>
     <h3>{title}</h3>

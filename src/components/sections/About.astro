@@ -2,15 +2,17 @@
 import { CircleCheck } from '@lucide/astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 import { asset } from '../../utils/assets';
+import { images, imageSrcset } from '../../config/images';
+const { main, alt, caption, position } = images.about;
 ---
 <section class="section about" id="nosotros" aria-labelledby="about-title" tabindex="-1">
   <div class="shell about-grid">
     <figure>
-      <img src={asset('images/workbench-900.webp')}
-        srcset={`${asset('images/workbench-480.webp')} 480w, ${asset('images/workbench-900.webp')} 900w`}
-        sizes="(min-width: 64rem) 45vw, 100vw" width="900" height="600"
-        alt="Banco de electrónica con herramientas y equipos de medición" loading="lazy" decoding="async" />
-      <figcaption>Imagen ilustrativa de un banco de electrónica</figcaption>
+      <img src={asset(main.path)}
+        srcset={imageSrcset(images.about)}
+        sizes="(min-width: 64rem) 45vw, 100vw" width={main.width} height={main.height} style={{ objectPosition: position }}
+        {alt} loading="lazy" decoding="async" />
+      <figcaption>{caption}</figcaption>
     </figure>
     <div class="about-copy">
       <SectionTitle label="Sobre TIME SOLUTIONS" title="Cada solución empieza por entender la falla" id="about-title" />
