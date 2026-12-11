@@ -1,7 +1,74 @@
 ---
-import { MessageCircle } from '@lucide/astro';
-import { whatsapp } from '../../config/contact';
+import { asset } from '../../utils/assets';
+
+interface Props { href: string }
+const { href } = Astro.props;
 ---
-{whatsapp && <a class="whatsapp-float" href={whatsapp} aria-label="Escribir a TIME SOLUTIONS por WhatsApp">
-  <MessageCircle size={28} aria-hidden="true" />
-</a>}
+<a class="whatsapp-float" {href} aria-label="Escribir por WhatsApp a TIME SOLUTIONS">
+  <img src={asset('images/whatsapp.svg')} width="28" height="28" alt="" />
+  <span>Escribir por WhatsApp</span>
+</a>
+
+<script>
+  const shortcut = document.querySelector<HTMLAnchorElement>('.whatsapp-float');
+
+  if (shortcut) {
+    const visualText = 'h1, h2, h3, h4, h5, h6, p, li, figcaption, dt, dd, time, .brand strong, .brand small';
+    const visualContent = `${visualText}, img`;
+    const controls = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, label')]
+      .filter((control) => control !== shortcut && !shortcut.contains(control));
+    const content = [...document.querySelectorAll(visualContent)]
+      .filter((element) => !shortcut.contains(element));
+    const targets = [...content, ...controls];
+    let scheduledFrame = 0;
+
+    function updateShortcutVisibility() {
+      if (!shortcut) return;
+      const bounds = shortcut.getBoundingClientRect();
+      const clearance = 10;
+      const hasCollision = targets.some((target) => {
+        const style = getComputedStyle(target);
+        if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
+        const rectangles = target.matches(visualText)
+          ? (() => {
+            const textRects: DOMRect[] = [];
+            const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+            for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+              if (!node.textContent?.trim()) continue;
+              const range = document.createRange();
+              range.selectNodeContents(node);
+              textRects.push(...range.getClientRects());
+            }
+            return textRects;
+          })()
+          : [...target.getClientRects()];
+        return rectangles.some((rect) => rect.width > 0 && rect.height > 0
+          && rect.left < bounds.right + clearance && rect.right > bounds.left - clearance
+          && rect.top < bounds.bottom + clearance && rect.bottom > bounds.top - clearance);
+      });
+
+      shortcut.toggleAttribute('data-clear', !hasCollision);
+    }
+
+    function scheduleVisibilityUpdate() {
+      if (scheduledFrame) return;
+      scheduledFrame = window.requestAnimationFrame(() => {
+        scheduledFrame = 0;
+        updateShortcutVisibility();
+      });
+    }
+
+    // Recheck after scrolling, reflow, menu/filter changes, and form focus transitions.
+    const resize = new ResizeObserver(scheduleVisibilityUpdate);
+    resize.observe(shortcut);
+    resize.observe(document.body);
+    window.addEventListener('scroll', scheduleVisibilityUpdate, { passive: true });
+    window.addEventListener('resize', scheduleVisibilityUpdate, { passive: true });
+    window.visualViewport?.addEventListener('resize', scheduleVisibilityUpdate, { passive: true });
+    document.addEventListener('change', scheduleVisibilityUpdate);
+    document.addEventListener('toggle', scheduleVisibilityUpdate, true);
+    document.addEventListener('focusin', scheduleVisibilityUpdate);
+    document.addEventListener('focusout', scheduleVisibilityUpdate);
+    scheduleVisibilityUpdate();
+  }
+</script>

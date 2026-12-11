@@ -2,27 +2,34 @@
 import Brand from '../ui/Brand.astro';
 import { site } from '../../config/site';
 import { contactItems } from '../../config/contact';
-import { gallery } from '../../data/gallery';
 import { services } from '../../data/services';
+import { asset } from '../../utils/assets';
+
+interface Props {
+  home?: string;
+}
+
+const { home = '' } = Astro.props;
+const repairsUrl = asset('reparaciones/');
 ---
 <footer class="site-footer">
   <div class="shell">
     <div class="footer-grid">
       <div>
-        <Brand />
+        <Brand {home} />
         <p>Reparación, mantenimiento y seguridad electrónica para hogares y negocios.</p>
       </div>
       <nav aria-label="Navegación del pie de página">
         <h2>Explora</h2>
-        <a href="#inicio">Inicio</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
-        {gallery.length > 0 && <a href="#trabajos">Trabajos realizados</a>}
-        <a href="#contacto">Contacto</a>
+        <a href={`${home}#inicio`}>Inicio</a>
+        <a href={`${home}#servicios`}>Servicios</a>
+        <a href={`${home}#nosotros`}>Nosotros</a>
+        <a href={repairsUrl} aria-current={Astro.url.pathname === repairsUrl ? 'page' : undefined}>Reparaciones</a>
+        <a href={`${home}#contacto`}>Contacto</a>
       </nav>
       <nav aria-label="Servicios principales">
         <h2>Servicios principales</h2>
-        {services.slice(0, 4).map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+        {services.slice(0, 4).map(({ id, title }) => <a href={`${home}#${id}`}>{title}</a>)}
       </nav>
       {(contactItems.length > 0 || site.socials.length > 0) &&
         <div>
@@ -36,7 +43,7 @@ import { services } from '../../data/services';
     </div>
     <div class="footer-bottom">
       <p>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
-      <a href="#inicio">Volver al inicio</a>
+      <a href={`${home}#inicio`}>Volver al inicio</a>
     </div>
   </div>
 </footer>

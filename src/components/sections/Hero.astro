@@ -5,13 +5,20 @@ import { site } from '../../config/site';
 ---
 <section class="hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
   <div class="hero-art">
-    <img
-      src={asset('images/hero-1100.webp')}
-      srcset={`${asset('images/hero-640.webp')} 640w, ${asset('images/hero-1100.webp')} 1100w`}
-      sizes="(min-width: 64rem) 59vw, (min-width: 48rem) 52vw, 100vw"
-      width="1100" height="733" alt="Soldadura de precisión sobre un circuito electrónico"
-      fetchpriority="high"
-    />
+    <picture>
+      <source
+        media="(width < 48rem)"
+        srcset={`${asset('images/hero-mobile-640.webp')} 640w, ${asset('images/hero-mobile-960.webp')} 960w`}
+        sizes="100vw"
+      />
+      <img
+        src={asset('images/hero-1100.webp')}
+        srcset={`${asset('images/hero-640.webp')} 640w, ${asset('images/hero-1100.webp')} 1100w`}
+        sizes="(min-width: 64rem) 61vw, (min-width: 48rem) 58vw, 100vw"
+        width="1100" height="733" alt="Soldadura de precisión sobre un circuito electrónico"
+        fetchpriority="high"
+      />
+    </picture>
   </div>
   <div class="shell hero-content">
     <p class="eyebrow">Servicio técnico especializado</p>

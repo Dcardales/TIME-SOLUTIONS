@@ -1,42 +1,40 @@
 import { defineConfig } from '@playwright/test';
-
-const root = 'http://127.0.0.1:4321';
-const project = 'http://127.0.0.1:4322';
-const base = '/time-solutions-web';
+import { fixtureOrigin, fixtureWhatsApp, pagesUrl, projectUrl, repairsFixtureUrl, rootUrl } from './tests/e2e/targets';
 
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 60_000,
   use: {
-    baseURL: root,
+    baseURL: rootUrl,
     reducedMotion: 'reduce',
     trace: 'retain-on-failure',
     launchOptions: { timeout: 60_000 },
   },
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
-    { name: 'webkit', use: { browserName: 'webkit' } },
+    // Keep WebKit's process and page lifecycle serial in constrained runners.
+    // Chromium remains parallel; no retries are used to hide browser failures.
+    { name: 'webkit', use: { browserName: 'webkit' }, workers: 1 },
   ],
   workers: 2,
-  webServer: [
-    {
-      command: 'npm run build -- --outDir .cache/e2e/root && npm run preview -- --outDir .cache/e2e/root --host 127.0.0.1 --port 4321 --ignore-lock',
-      env: { SITE_URL: '', SITE_BASE: '', PUBLIC_WHATSAPP: 'disabled', ASTRO_TELEMETRY_DISABLED: '1' },
-      url: root,
-      timeout: 120_000,
-      stdout: 'pipe',
-    },
-    {
-      command: 'npm run build -- --outDir .cache/e2e/project && npm run preview -- --outDir .cache/e2e/project --host 127.0.0.1 --port 4322 --ignore-lock',
+  webServer: [rootUrl, projectUrl, pagesUrl, repairsFixtureUrl].map((url) => {
+    const { hostname, port, pathname } = new URL(url);
+    const root = pathname === '/';
+    const withRepairs = url === repairsFixtureUrl;
+    const outDir = `.cache/e2e/${withRepairs ? 'repair-fixtures' : root ? 'root' : pathname.slice(1, -1)}`;
+    const config = root || withRepairs ? ' --config tests/fixtures/astro.repairs.config.mjs' : '';
+    return {
+      command: `npm run build -- --outDir ${outDir}${config} && npm run preview -- --outDir ${outDir} --host ${hostname} --port ${port} --ignore-lock`,
       env: {
-        SITE_URL: 'https://example.invalid',
-        SITE_BASE: base,
-        PUBLIC_WHATSAPP: '+1 (202) 555-0142',
+        SITE_URL: root ? '' : fixtureOrigin,
+        SITE_BASE: pathname,
+        ...(url === pagesUrl ? {} : { PUBLIC_WHATSAPP: root ? '' : fixtureWhatsApp }),
+        E2E_REPAIR_FIXTURE: withRepairs ? 'populated' : 'empty',
         ASTRO_TELEMETRY_DISABLED: '1',
       },
-      url: `${project}${base}/`,
+      url,
       timeout: 120_000,
       stdout: 'pipe',
-    },
-  ],
+    };
+  }),
 });

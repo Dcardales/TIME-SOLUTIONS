@@ -1,0 +1,89 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { number } from '../../config/contact';
+import { repairCategories, type Repair } from '../../data/repairs';
+import { asset } from '../../utils/assets';
+import { repairMessage, whatsappUrl } from '../../utils/whatsapp';
+
+interface Props {
+  repair: Repair;
+  detailed?: boolean;
+  eager?: boolean;
+}
+
+const { repair, detailed = false, eager = false } = Astro.props;
+const { slug, title, category, brand, model, description, problem, solution, result, coverImage, beforeImage, afterImage, gallery, completedAt } = repair;
+const comparison = [
+  ...(beforeImage ? [{ image: beforeImage, label: 'Antes' }] : []),
+  ...(afterImage ? [{ image: afterImage, label: 'Después' }] : []),
+];
+const photos = detailed && comparison.length ? comparison : [{ image: coverImage, label: undefined }];
+const equipment = [brand, model].filter(Boolean).join(' ');
+const completion = completedAt ? new Date(completedAt) : undefined;
+const dateLabel = completion && Number.isFinite(completion.valueOf())
+  ? new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeZone: 'UTC' }).format(completion)
+  : undefined;
+const Heading = detailed ? 'h2' : 'h3';
+const inquiry = whatsappUrl(number, repairMessage(title));
+---
+<article class="repair-card" id={detailed ? slug : undefined} data-repair-category={category}>
+  <div class:list={['repair-media', { 'repair-media-pair': photos.length === 2 }]}>
+    {photos.map(({ image, label }) => (
+      <figure>
+        <img src={asset(image.src)} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        {label && <figcaption>{label}</figcaption>}
+      </figure>
+    ))}
+  </div>
+  <div class="repair-body">
+    <p class="repair-category">{repairCategories[category]}</p>
+    <Heading class="repair-title">{title}</Heading>
+    <p>{description}</p>
+    <dl class="repair-details">
+      {detailed && equipment && <div><dt>Equipo</dt><dd>{equipment}</dd></div>}
+      {detailed && problem && <div><dt>Falla</dt><dd>{problem}</dd></div>}
+      {detailed && solution && <div><dt>Solución</dt><dd>{solution}</dd></div>}
+      <div><dt>Resultado</dt><dd>{result}</dd></div>
+      {detailed && dateLabel && <div><dt>Fecha</dt><dd><time datetime={completedAt}>{dateLabel}</time></dd></div>}
+    </dl>
+    {detailed && !!gallery?.length && (
+      <div class="repair-extra-photos">
+        {gallery.map(({ src, alt, width, height }) => (
+          <img src={asset(src)} {alt} {width} {height} loading="lazy" decoding="async" />
+        ))}
+      </div>
+    )}
+    <a class="service-link" href={inquiry ?? `${detailed ? asset('') : ''}#contacto`}
+      aria-label={inquiry ? `Consultar por WhatsApp sobre ${title}` : `Consultar sobre ${title}`}>
+      <MessageCircle size={18} aria-hidden="true" />
+      {inquiry ? 'Consultar por WhatsApp' : 'Consultar'}
+    </a>
+  </div>
+</article>
+
+<style>
+  .repair-card {
+    display: flex; flex-direction: column; min-width: 0;
+    border: 1px solid var(--line); border-radius: .55rem;
+    background: white; box-shadow: 0 2px 6px #16161208;
+  }
+  .repair-media {
+    display: grid; overflow: hidden; gap: 1px;
+    background: var(--line); border-radius: .5rem .5rem 0 0;
+  }
+  .repair-media-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .repair-media figure { display: grid; min-width: 0; background: var(--paper); }
+  .repair-media img { width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; }
+  .repair-media-pair img { aspect-ratio: .825; object-fit: contain; background: #232321; }
+  .repair-media figcaption { padding: .35rem .7rem; color: var(--copy); font-size: .85rem; }
+  .repair-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1rem 1.2rem; }
+  .repair-body > p { color: var(--copy); }
+  .repair-body .repair-category { color: var(--gold-ink); font-size: .83rem; font-weight: 700; }
+  .repair-title { font-size: 1.32rem; line-height: 1.2; }
+  .repair-details { display: grid; gap: .45rem; margin-block: .25rem .35rem; }
+  .repair-details dt { font-weight: 700; }
+  .repair-details dd { color: var(--copy); }
+  .repair-extra-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; width: 100%; }
+  .repair-extra-photos img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: .25rem; }
+  .repair-body .service-link { margin-top: auto; }
+</style>

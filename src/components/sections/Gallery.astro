@@ -1,20 +1,23 @@
 ---
 import SectionTitle from '../ui/SectionTitle.astro';
-import { gallery } from '../../data/gallery';
+import RepairCard from '../ui/RepairCard.astro';
+import { repairs } from '../../data/repairs';
 import { asset } from '../../utils/assets';
+
+const featured = repairs.filter((repair) => repair.featured).slice(0, 6);
 ---
-{gallery.length > 0 && (
+{featured.length > 0 && (
   <section class="section" id="trabajos" aria-labelledby="gallery-title" tabindex="-1">
     <div class="shell">
-      <SectionTitle label="Galería" title="Trabajos realizados" id="gallery-title" />
-      <div class="service-grid">
-        {gallery.map(({ src, alt, caption, width, height }) => (
-          <figure class="work-photo">
-            <img src={asset(src)} {alt} {width} {height} loading="lazy" decoding="async" />
-            <figcaption>{caption}</figcaption>
-          </figure>
-        ))}
+      <SectionTitle label="Trabajos realizados" title="Reparaciones exitosas" id="gallery-title" />
+      <div class="repair-grid">
+        {featured.map((repair) => <RepairCard {repair} />)}
       </div>
+      <a class="button button-black portfolio-link" href={asset('reparaciones/')}>Ver portafolio completo</a>
     </div>
   </section>
 )}
+
+<style>
+  .portfolio-link { margin-top: 1.5rem; }
+</style>

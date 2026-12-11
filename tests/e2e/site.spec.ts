@@ -1,10 +1,8 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
-import { gallery } from '../../src/data/gallery';
-
-const projectUrl = 'http://127.0.0.1:4322/time-solutions-web/';
-const widths = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920];
+import { projectUrl } from './targets';
+import { responsiveWidths } from './targets';
 const captures: Readonly<Record<number, number>> = { 360: 800, 390: 844, 768: 1024, 1440: 900 };
 
 test('inicio, navegación, recursos y estado sin WhatsApp', async ({ page }) => {
@@ -26,7 +24,7 @@ test('inicio, navegación, recursos y estado sin WhatsApp', async ({ page }) => 
   await expect(page.getByText('El canal de WhatsApp aún está pendiente de habilitación.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Enviar a WhatsApp' })).toBeDisabled();
   await expect(page.locator('a[href^="https://wa.me/"]')).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Trabajos realizados' })).toHaveCount(gallery.length ? 1 : 0);
+  await expect(page.locator('#trabajos')).toHaveCount(0);
 
   for (const image of await page.locator('img').all()) {
     await image.scrollIntoViewIfNeeded();
@@ -92,7 +90,14 @@ test('subruta, SEO y cotización con WhatsApp válido', async ({ page, request }
   const serviceUrl = new URL((await service.getAttribute('href'))!);
   expect(serviceUrl.host).toBe('wa.me');
   expect(serviceUrl.searchParams.get('text')).toContain('Reparación electrónica');
-  const floating = page.getByRole('link', { name: 'Escribir a TIME SOLUTIONS por WhatsApp' });
+  const floating = page.locator('.whatsapp-float');
+  // The shortcut is available in clear space and yields to controls near its hit area.
+  await page.getByText('Compromiso con la calidad').evaluate((benefit) => {
+    window.scrollBy({ top: benefit.getBoundingClientRect().bottom + 40 - innerHeight, behavior: 'instant' });
+  });
+  await expect(floating).toBeHidden();
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.evaluate(() => window.scrollTo(0, 0));
   await expect(floating).toBeVisible();
   const size = await floating.boundingBox();
   expect(size?.width).toBeGreaterThanOrEqual(44);
@@ -120,7 +125,7 @@ test('subruta, SEO y cotización con WhatsApp válido', async ({ page, request }
   expect(errors).toEqual([]);
 });
 
-for (const width of widths) {
+for (const width of responsiveWidths) {
   test(`responsive ${width} px`, async ({ page }, testInfo) => {
     const height = captures[width] ?? 800;
     await page.setViewportSize({ width, height });

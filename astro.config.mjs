@@ -8,6 +8,7 @@ const base = '/' + (process.env.SITE_BASE ?? '').split('/').filter(Boolean).join
 
 export default defineConfig({
   output: 'static',
+  build: { inlineStylesheets: 'always' },
   ...(publicUrl ? { site: new URL(publicUrl).origin } : {}),
   base,
   trailingSlash: 'always',

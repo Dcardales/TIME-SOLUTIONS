@@ -15,7 +15,7 @@ import WhatsAppFloat from '../components/ui/WhatsAppFloat.astro';
 import { whatsapp } from '../config/contact';
 ---
 <BaseLayout>
-  <div class:list={['site-frame', { 'has-whatsapp': whatsapp }]}>
+  <div class="site-frame">
     <Header />
     <main id="contenido" tabindex="-1">
       <Hero />
@@ -29,6 +29,6 @@ import { whatsapp } from '../config/contact';
       <Contact />
     </main>
     <Footer />
-    <WhatsAppFloat />
+    {whatsapp && <WhatsAppFloat href={whatsapp} />}
   </div>
 </BaseLayout>

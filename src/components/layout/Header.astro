@@ -3,15 +3,23 @@ import { Clock3, MapPin, Menu, X, MessageCircle, Phone, ExternalLink } from '@lu
 import Brand from '../ui/Brand.astro';
 import { site } from '../../config/site';
 import { contactItems, whatsapp } from '../../config/contact';
-import { gallery } from '../../data/gallery';
+import { asset } from '../../utils/assets';
+
+interface Props {
+  home?: string;
+}
+
+const { home = '' } = Astro.props;
 const phone = contactItems.find(({ label }) => label === 'Teléfono');
+const repairsUrl = asset('reparaciones/');
 const links = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'servicios', label: 'Servicios' },
-  { id: 'nosotros', label: 'Nosotros' },
-  ...(gallery.length ? [{ id: 'trabajos', label: 'Trabajos realizados' }] : []),
-  { id: 'contacto', label: 'Contacto' },
+  { href: `${home}#inicio`, label: 'Inicio' },
+  { href: `${home}#servicios`, label: 'Servicios' },
+  { href: `${home}#nosotros`, label: 'Nosotros' },
+  { href: repairsUrl, label: 'Reparaciones' },
+  { href: `${home}#contacto`, label: 'Contacto' },
 ];
+const quoteUrl = `${home}#contacto`;
 ---
 {(site.city || site.coverage || site.hours || phone || whatsapp || site.socials.length > 0) &&
   <div class="top-bar">
@@ -26,19 +34,19 @@ const links = [
 }
 <header class="site-header">
   <div class="shell header-inner">
-    <Brand />
+    <Brand {home} />
     <nav class="desktop-nav" aria-label="Navegación principal">
-      {links.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
+      {links.map(({ href, label }) => <a {href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="button button-gold desktop-cta" href="#contacto"><MessageCircle size={18} /> Cotizar servicio</a>
+    <a class="button button-gold desktop-cta" href={quoteUrl}><MessageCircle size={18} /> Cotizar servicio</a>
     <details class="mobile-menu">
       <summary aria-label="Menú de navegación" aria-controls="mobile-navigation">
         <Menu class="menu-open" aria-hidden="true" />
         <X class="menu-close" aria-hidden="true" />
       </summary>
       <nav id="mobile-navigation" aria-label="Navegación móvil">
-        {links.map(({ id, label }) => <a href={`#${id}`}>{label}</a>)}
-        <a class="button button-gold" href="#contacto">Cotizar servicio</a>
+        {links.map(({ href, label }) => <a {href} aria-current={href === Astro.url.pathname ? 'page' : undefined}>{label}</a>)}
+        <a class="button button-gold" href={quoteUrl}>Cotizar servicio</a>
       </nav>
     </details>
   </div>
@@ -47,12 +55,29 @@ const links = [
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
   const toggle = menu?.querySelector('summary');
 
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const topBar = document.querySelector<HTMLElement>('.top-bar');
+  if (header && menu) {
+    const resize = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--sticky-header-height', `${header.offsetHeight}px`);
+    });
+    resize.observe(header);
+
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) return;
+      const visibleTopBar = Math.max(0, topBar?.getBoundingClientRect().bottom ?? 0);
+      header.style.setProperty('--visible-top-bar-height', `${visibleTopBar}px`);
+    });
+  }
+
   menu?.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
     if (!link) return;
     menu.open = false;
-    document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+    if (link.pathname === location.pathname && link.hash) {
+      document.getElementById(link.hash.slice(1))?.focus({ preventScroll: true });
+    }
   });
 
   document.addEventListener('keydown', (event) => {

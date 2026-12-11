@@ -1,6 +1,12 @@
 ---
 import { MessageCircle, Cpu } from '@lucide/astro';
 import { whatsapp } from '../../config/contact';
+
+interface Props {
+  contactHref?: string;
+}
+
+const { contactHref = '#contacto' } = Astro.props;
 ---
 <section class="contact-banner" aria-labelledby="banner-title">
   <div class="shell banner-inner">
@@ -9,7 +15,7 @@ import { whatsapp } from '../../config/contact';
       <h2 id="banner-title">¿Necesitas reparar un equipo electrónico o instalar cámaras de seguridad?</h2>
       <p>Contacta con TIME SOLUTIONS y cuéntanos qué necesitas.</p>
     </div>
-    <a class="button button-black" href={whatsapp ?? '#contacto'}>
+    <a class="button button-black" href={whatsapp ?? contactHref}>
       <MessageCircle size={19} /> {whatsapp ? 'Escribir por WhatsApp' : 'Ver opciones de contacto'}
     </a>
   </div>

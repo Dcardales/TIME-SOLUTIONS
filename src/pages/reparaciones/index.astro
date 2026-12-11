@@ -1,0 +1,108 @@
+---
+import { ChevronRight } from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import ContactBanner from '../../components/sections/ContactBanner.astro';
+import RepairCard from '../../components/ui/RepairCard.astro';
+import WhatsAppFloat from '../../components/ui/WhatsAppFloat.astro';
+import { whatsapp } from '../../config/contact';
+import { site } from '../../config/site';
+import { repairs, repairCategories } from '../../data/repairs';
+import { asset } from '../../utils/assets';
+
+const home = asset('');
+const categoriesWithWork = new Set<string>(repairs.map(({ category }) => category));
+const categories = Object.entries(repairCategories).filter(([id]) => categoriesWithWork.has(id));
+const filterOptions = [['', 'Todas'], ...categories] as const;
+---
+<BaseLayout title={`Reparaciones exitosas | ${site.name}`} description="Portafolio de trabajos realizados por TIME SOLUTIONS. Consulta por un caso similar o solicita una cotización.">
+  <div class="site-frame">
+    <Header {home} />
+    <main id="contenido" tabindex="-1">
+      <section class="section portfolio" aria-labelledby="portfolio-title">
+        <div class="shell">
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <a href={home}>Inicio</a>
+            <ChevronRight size={16} aria-hidden="true" />
+            <span aria-current="page">Reparaciones</span>
+          </nav>
+          <h1 id="portfolio-title">Reparaciones exitosas y trabajos realizados</h1>
+          {repairs.length ? (
+            <>
+              {categories.length > 1 && (
+                <div class="repair-filter" hidden>
+                  <fieldset aria-controls="repair-list">
+                    <legend>Categoría</legend>
+                    <div class="repair-filter-options">
+                      {filterOptions.map(([id, label]) => (
+                        <label>
+                          <input type="radio" class="sr-only" name="repair-category" value={id} checked={id === ''} />
+                          <span>{label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <p role="status"></p>
+                </div>
+              )}
+              <div class="repair-grid" id="repair-list">
+                {repairs.map((repair, index) => <RepairCard {repair} detailed eager={index === 0} />)}
+              </div>
+            </>
+          ) : (
+            <div class="portfolio-empty">
+              <h2>Aún no hay trabajos publicados</h2>
+            </div>
+          )}
+        </div>
+      </section>
+      <ContactBanner contactHref={`${home}#contacto`} />
+    </main>
+    <Footer {home} />
+    {whatsapp && <WhatsAppFloat href={whatsapp} />}
+  </div>
+</BaseLayout>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('.repair-filter');
+  const status = filter?.querySelector('[role="status"]');
+  const cards = document.querySelectorAll<HTMLElement>('#repair-list [data-repair-category]');
+
+  if (filter && status) {
+    const update = () => {
+      const category = filter.querySelector<HTMLInputElement>('input:checked')?.value;
+      let count = 0;
+      for (const card of cards) {
+        card.hidden = !!category && card.dataset.repairCategory !== category;
+        if (!card.hidden) count++;
+      }
+      status.textContent = count === 1 ? '1 trabajo' : `${count} trabajos`;
+    };
+    filter.addEventListener('change', update);
+    update();
+    filter.hidden = false;
+  }
+</script>
+
+<style>
+  .portfolio { background: var(--paper); padding-block-start: clamp(1.25rem, 4vw, 3rem); }
+  .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; color: var(--copy); }
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-ink); text-decoration: underline; }
+  h1 { max-width: 24ch; margin-top: .8rem; font-size: clamp(2.2rem, 5.6vw, 4.75rem); line-height: 1.04; }
+  .portfolio-empty { background: white; border: 1px solid var(--line); border-radius: .55rem; margin-top: 1.6rem; padding: clamp(1rem, 4vw, 2rem); }
+  .portfolio-empty h2 { font-size: 1.35rem; }
+  .repair-filter { margin-top: 1.35rem; }
+  .repair-filter fieldset { min-inline-size: 0; }
+  .repair-filter legend { margin-bottom: .4rem; font-weight: 650; }
+  .repair-filter-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .repair-filter label { position: relative; max-width: 100%; cursor: pointer; }
+  .repair-filter label span {
+    display: flex; align-items: center; min-height: 44px; padding: .35rem .8rem;
+    background: white; border: 1px solid #85867d; border-radius: .3rem; font-size: .9rem;
+  }
+  .repair-filter :checked + span { background: var(--color-gold); border-color: var(--gold-ink); color: var(--color-primary-black); }
+  .repair-filter :focus-visible + span { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+  .repair-filter p { margin-top: .4rem; color: var(--copy); font-size: .9rem; }
+  .repair-filter + .repair-grid { margin-top: .8rem; }
+</style>

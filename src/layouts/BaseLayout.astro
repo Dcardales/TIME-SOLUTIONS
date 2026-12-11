@@ -1,11 +1,14 @@
 ---
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/space-grotesk/wght.css';
 import '../styles/global.css';
 import { site } from '../config/site';
 import { services } from '../data/services';
 import { asset } from '../utils/assets';
-const title = `${site.name} | Electrónica y Multiservicios`;
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = `${site.name} | Electrónica y Multiservicios`, description = site.description } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const shareImage = Astro.site ? new URL(asset('images/hero-1100.webp'), Astro.site) : undefined;
 const structuredData = {
@@ -17,8 +20,9 @@ const structuredData = {
   ...(site.phone ? { telephone: site.phone } : {}),
   ...(site.email ? { email: site.email } : {}),
   ...(site.coverage ? { areaServed: site.coverage } : {}),
-  ...(site.city || site.address ? { address: {
+  ...(site.country || site.city || site.address ? { address: {
     '@type': 'PostalAddress',
+    ...(site.country ? { addressCountry: site.country } : {}),
     ...(site.city ? { addressLocality: site.city } : {}),
     ...(site.address ? { streetAddress: site.address } : {}),
   } } : {}),
@@ -40,14 +44,14 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#080808" />
     <title>{title}</title>
-    <meta name="description" content={site.description} />
+    <meta name="description" content={description} />
     <link rel="icon" href={asset('favicon.png')} type="image/png" />
     {canonical ? <link rel="canonical" href={canonical.href} /> : <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CO" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={site.description} />
+    <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical.href} />}
     {shareImage && <meta property="og:image" content={shareImage.href} />}
     <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />

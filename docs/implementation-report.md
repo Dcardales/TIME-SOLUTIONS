@@ -1,4 +1,71 @@
-# TIME-SOLUTIONS-001 · Informe de implementación
+# TIME-SOLUTIONS · Informe de implementación
+
+## TIME-SOLUTIONS-002 · Portafolio y activación de WhatsApp
+
+**Estado · PARTIAL para publicación.** La implementación y las pruebas técnicas aprobaron. El catálogo permanece vacío hasta recibir fotografías auténticas y autorizadas. Se configuró el número personal de WhatsApp indicado por el propietario, pero su publicación definitiva y cualquier despliegue quedan pendientes de su consentimiento.
+
+### Cambios y arquitectura
+
+La solución conserva Astro estático y define el modelo estricto `Repair` en `src/data/repairs.ts`. El inicio reutiliza `RepairCard` y presenta hasta seis trabajos destacados. `/reparaciones/` comparte el encabezado, pie y estilos del sitio. Las fichas se generan en HTML y funcionan sin JavaScript. El filtro aparece con dos o más categorías ocupadas y usa controles de radio que se ajustan a pantallas estrechas. Las fixtures viven exclusivamente en `tests/fixtures/` y se incorporan a una compilación de prueba separada. La compilación comercial no las incluye.
+
+La colección productiva quedó vacía porque aún no hay fotografías auténticas autorizadas. El inicio oculta los destacados y el portafolio presenta un estado vacío con acceso al inicio y al contacto. El README documenta cómo agregar fichas, imágenes, datos opcionales y destacados. Las fotos se guardan en `public/images/repairs/<id>/`.
+
+WhatsApp se configura en `src/config/site.ts` como Colombia y `+57 321 557 6118`. Los componentes derivan el enlace `https://wa.me/573215576118`. Los accesos generales usan el mensaje solicitado. Los servicios, fichas y formulario conservan sus mensajes específicos. Playwright interceptó los enlaces y no se enviaron mensajes. El icono verde local se atribuye a WhatsApp mediante [el archivo de Wikimedia Commons](https://meta.wikimedia.org/wiki/File:WhatsApp_Logo_green.svg), que identifica su origen en las normas de marca de Meta.
+
+| Área | Archivos principales |
+| --- | --- |
+| Número y mensajes WhatsApp | `src/config/site.ts`, `src/config/contact.ts`, `src/utils/whatsapp.ts`, `src/components/ui/WhatsAppFloat.astro` |
+| Modelo, tarjetas y rutas | `src/data/repairs.ts`, `src/components/ui/RepairCard.astro`, `src/components/sections/Gallery.astro`, `src/pages/reparaciones/index.astro`, `src/components/layout/` |
+| Estilos y pruebas | `src/styles/global.css`, `playwright.config.ts`, `tests/e2e/repairs.spec.ts`, `tests/fixtures/` |
+| Fotos autorizadas | `public/images/repairs/` |
+| Guía y capturas | `README.md`, `docs/screenshots/002/` |
+
+### Pruebas y capturas
+
+| Validación | Resultado |
+| --- | --- |
+| `npm ci` | Aprobado con el lockfile y la caché local en modo offline. El primer intento falló porque este entorno no resolvió `registry.npmjs.org`. |
+| `npm run check` | Aprobado, 38 archivos, sin errores, avisos ni sugerencias. |
+| `npm run build` | Aprobado, genera el inicio, `/reparaciones/` y `robots.txt`. |
+| `npm run test:e2e` | Aprobado, 92 pruebas en Chromium y WebKit. Incluye navegación, catálogo vacío, fixtures con varios trabajos, categorías, fotos opcionales, enlaces y mensajes WhatsApp, control flotante, ausencia de colisiones, WCAG automatizada y regresiones del FIX-001. |
+| Responsive y GitHub Pages | Aprobado a 320, 360, 375, 390, 414, 430, 768, 1024, 1440 y 1920 px, con orientación horizontal y texto al 200 %. Se verificaron rutas y recursos bajo `/TIME-SOLUTIONS/`. |
+| `git diff --check` | Aprobado. |
+| Logo original | `public/images/logo.png` coincide byte a byte con `logo`. |
+
+Las capturas de Chromium de inicio y portafolio usan fixtures de prueba, además de capturas de la página real vacía. Se generaron a 320 × 568, 390 × 844 y 1440 × 900 en [docs/screenshots/002](screenshots/002/). Las imágenes ficticias no son evidencia de reparaciones.
+
+### Pendientes de publicación
+
+Obtén el consentimiento del propietario antes de publicar su WhatsApp personal. Agrega trabajos solo cuando existan resultados verificables y fotos autorizadas. La implementación no se desplegó, no se hicieron commits ni push. También siguen pendientes los demás datos comerciales y el dominio público.
+
+El informe de TIME-SOLUTIONS-001 que sigue conserva el historial de esa entrega. Sus referencias a la galería antigua y a WhatsApp pendiente corresponden a su fecha original y las actualiza este apartado.
+
+## TIME-SOLUTIONS-002-FIX-001 · Estabilidad y colisiones responsive
+
+**Estado · PARTIAL.** Chromium aprobó las 48 pruebas descubiertas. WebKit no pudo iniciar en este host: el lanzamiento devuelve el mensaje oficial de Playwright de dependencias de sistema ausentes y recomienda instalar `libavif13`. La instalación de dependencias del sistema fue rechazada por la revisión automática de permisos por ser un cambio privilegiado persistente. No se alteraron las aserciones, no se agregaron reintentos y WebKit no se deshabilitó. El servidor de pruebas sí arrancó correctamente cuando se permitió el acceso local requerido.
+
+El informe de auditoría anterior registraba tres expiraciones de WebKit durante `beforeEach`/configuración, sin fallos de aserciones. En esta ejecución se confirmó que Playwright tenía sus binarios descargados, pero no podía iniciar el motor por dependencias del host (faltan, entre otras, bibliotecas WebKitGTK/JavaScriptCore y `libavif13`). La limitación actual confirma la causa ambiental de los bloqueos de arranque en este host; no permite probar si los tres timeouts del host original tenían exactamente el mismo origen. WebKit quedó serializado a un worker para reducir competencia por recursos en los runners limitados; no se aumentaron los timeouts ni se añadieron reintentos.
+
+El flotante ahora examina el área realmente ocupada por texto, imágenes y controles, con un margen libre de 10 px. Se oculta temporalmente cuando el contenido relevante entra en su espacio, y vuelve al despejarse; conserva el tamaño móvil de 56 px, el control de escritorio, safe areas y las reglas de foco del formulario/menú. Las pruebas cruzan su posición con tarjetas, comparaciones de imágenes, filtros, CTA y pie de página en siete dimensiones y posiciones de scroll. La matriz de inicio y portafolio incluye ahora 11 anchos, incluido 1280 px.
+
+| Validación | Resultado |
+| --- | --- |
+| `npm ci` | Aprobado con `npm_config_offline=true`: 293 paquetes instalados, 300 auditados, 0 vulnerabilidades. El DNS hacia `registry.npmjs.org` no estuvo disponible en línea; no se cambió el registro ni el lockfile. |
+| `npm run check` | Aprobado, 38 archivos, 0 errores, 0 avisos, 0 sugerencias. |
+| `npm run build` | Aprobado, compilación estática de dos páginas. |
+| E2E Chromium | Dos ejecuciones completas reproducibles: 48 descubiertas por ejecución, 48 aprobadas, 0 fallidas, 0 omitidas en cada una. |
+| E2E WebKit | 48 descubiertas; una prueba de arranque intentada y fallida antes de sus aserciones por dependencias faltantes, 47 no ejecutadas, 0 aprobadas, 0 omitidas. No se puede declarar la suite completa. |
+| `git diff --check` | Aprobado. |
+
+Las capturas antes/después bajo `docs/screenshots/002/` muestran la colisión con la fotografía a 320 × 568 y el texto de tarjeta a 1440 × 900, y el estado despejado después del cambio. Se generaron exclusivamente con fixtures aislados, no son evidencia comercial. `CAPTURE_FLOAT_FIX=1 npm run test:e2e -- --project=chromium -g 'cede a texto'` vuelve a generarlas. La colección productiva sigue vacía y no se enviaron mensajes reales.
+
+El cambio no se ha desplegado. No se hicieron commits ni push. La implementación puede validarse en Chromium, pero la preparación técnica completa requiere instalar las dependencias oficiales de WebKit en un entorno autorizado y repetir las 48 pruebas allí.
+
+Una ejecución Chromium adicional, iniciada sin `PLAYWRIGHT_BROWSERS_PATH`, no encontró los binarios instalados en `/tmp` y se interrumpió después de reportar 10 fallos de arranque, 1 caso interrumpido y 37 casos no ejecutados. No refleja fallos de producto y no se contabiliza como suite aprobada; las dos ejecuciones completas se repitieron después con la ruta de navegadores correcta y aprobaron 48/48.
+
+---
+
+## TIME-SOLUTIONS-001 · Informe de implementación
 
 **Estado final · PASS técnico.** Las pruebas funcionales y responsive, la accesibilidad automatizada y la compilación estática aprobaron. La activación comercial depende del número de WhatsApp y los datos pendientes del propietario.
 
