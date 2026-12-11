@@ -5,10 +5,10 @@ import { steps } from '../../data/process';
 <section class="section process" aria-labelledby="process-title">
   <div class="shell">
     <SectionTitle label="Proceso de atención" title="Así coordinamos tu servicio" id="process-title" />
-    <ol class="process-grid">
+    <ol class="process-grid" data-stagger>
       {steps.map(({ icon: Icon, title, text }, index) => (
-        <li>
-          <div class="step-icon"><Icon size={25} aria-hidden="true" /><span>{index + 1}</span></div>
+        <li data-reveal="up">
+          <div class="step-icon"><Icon class="motion-icon" size={25} aria-hidden="true" /><span>{index + 1}</span></div>
           <h3>{title}</h3>
           <p>{text}</p>
         </li>

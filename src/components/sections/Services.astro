@@ -7,7 +7,7 @@ import { services } from '../../data/services';
   <div class="shell">
     <SectionTitle label="Nuestros servicios" title="Reparación, mantenimiento y seguridad" id="services-title"
       description="Desde una falla en tu televisor hasta la instalación de cámaras para tu negocio." />
-    <div class="service-grid">
+    <div class="service-grid" data-stagger data-spotlight-group>
       {services.map((service) => <ServiceCard {service} />)}
     </div>
   </div>

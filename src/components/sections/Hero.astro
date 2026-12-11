@@ -3,9 +3,19 @@ import { MessageCircle, ChevronDown } from '@lucide/astro';
 import { asset } from '../../utils/assets';
 import { images, imageSrcset } from '../../config/images';
 import { site } from '../../config/site';
+import HeroCircuit from '../ui/HeroCircuit.astro';
 const { desktop, mobile } = images.hero;
 ---
 <section class="hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
+  <div class="shell hero-content">
+    <p class="eyebrow" data-hero-enter>Servicio técnico especializado</p>
+    <h1 id="hero-title" data-hero-enter>Soluciones electrónicas <span>que hacen la diferencia.</span></h1>
+    <p class="hero-copy" data-hero-enter>{site.description}</p>
+    <div class="hero-actions">
+      <a class="button button-gold" href="#contacto" data-hero-enter><MessageCircle size={19} /> Solicitar cotización</a>
+      <a class="button button-outline" href="#servicios" data-hero-enter><ChevronDown size={19} /> Conocer nuestros servicios</a>
+    </div>
+  </div>
   <div class="hero-art" style={`--hero-desktop-position: ${desktop.position}; --hero-mobile-position: ${mobile.position}`}>
     <span class="sr-only hero-alt-mobile" role="img" aria-label={mobile.alt}></span>
     <span class="sr-only hero-alt-desktop" role="img" aria-label={desktop.alt}></span>
@@ -24,13 +34,5 @@ const { desktop, mobile } = images.hero;
       />
     </picture>
   </div>
-  <div class="shell hero-content">
-    <p class="eyebrow">Servicio técnico especializado</p>
-    <h1 id="hero-title">Soluciones electrónicas <span>que hacen la diferencia.</span></h1>
-    <p class="hero-copy">{site.description}</p>
-    <div class="hero-actions">
-      <a class="button button-gold" href="#contacto"><MessageCircle size={19} /> Solicitar cotización</a>
-      <a class="button button-outline" href="#servicios"><ChevronDown size={19} /> Conocer nuestros servicios</a>
-    </div>
-  </div>
+  <HeroCircuit />
 </section>

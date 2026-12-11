@@ -10,7 +10,7 @@ const featured = repairs.filter((repair) => repair.featured).slice(0, 6);
   <section class="section" id="trabajos" aria-labelledby="gallery-title" tabindex="-1">
     <div class="shell">
       <SectionTitle label="Trabajos realizados" title="Reparaciones exitosas" id="gallery-title" />
-      <div class="repair-grid">
+      <div class="repair-grid" data-stagger>
         {featured.map((repair) => <RepairCard {repair} />)}
       </div>
       <a class="button button-black portfolio-link" href={asset('reparaciones/')}>Ver portafolio completo</a>

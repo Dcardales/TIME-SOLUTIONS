@@ -10,9 +10,9 @@ const { contactHref = '#contacto' } = Astro.props;
 ---
 <section class="contact-banner" aria-labelledby="banner-title">
   <div class="shell banner-inner">
-    <Cpu class="banner-icon" size={48} stroke-width={1.2} aria-hidden="true" />
+    <Cpu class="banner-icon motion-icon" size={48} stroke-width={1.2} aria-hidden="true" data-reveal="scale" />
     <div>
-      <h2 id="banner-title">¿Necesitas reparar un equipo electrónico o instalar cámaras de seguridad?</h2>
+      <h2 id="banner-title" data-reveal="text">¿Necesitas reparar un equipo electrónico o instalar cámaras de seguridad?</h2>
       <p>Contacta con TIME SOLUTIONS y cuéntanos qué necesitas.</p>
     </div>
     <a class="button button-black" href={whatsapp ?? contactHref}>

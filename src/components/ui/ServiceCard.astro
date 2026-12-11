@@ -10,10 +10,12 @@ const { id, title, description, icon: Icon } = Astro.props.service;
 const { path, width, height, alt, position } = images.services[id];
 const inquiry = whatsappUrl(number, serviceMessage(title));
 ---
-<article class="service-card" id={id}>
-  <img src={asset(path)} {width} {height} style={{ objectPosition: position }} {alt} loading="lazy" decoding="async" />
+<article class="service-card" id={id} data-reveal="up" data-lift data-spotlight>
+  <div class="service-media" data-image-zoom>
+    <img src={asset(path)} {width} {height} style={{ objectPosition: position }} {alt} loading="lazy" decoding="async" />
+  </div>
   <div class="service-body">
-    <span class="service-icon"><Icon size={22} stroke-width={1.8} aria-hidden="true" /></span>
+    <span class="service-icon"><Icon class="motion-icon" size={22} stroke-width={1.8} aria-hidden="true" /></span>
     <h3>{title}</h3>
     <p>{description}</p>
     <a class="service-link" href={inquiry ?? '#contacto'} aria-label={`Consultar servicio de ${title}`}>

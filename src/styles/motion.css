@@ -1,0 +1,315 @@
+:root {
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-medium: 350ms;
+  --motion-slow: 600ms;
+  --motion-reveal: 700ms;
+  --motion-hero: 900ms;
+  --motion-stagger: 75ms;
+  --motion-distance: 20px;
+  --motion-lift: 6px;
+  --motion-standard: cubic-bezier(.4, 0, .2, 1);
+  --motion-entrance: cubic-bezier(.16, 1, .3, 1);
+  --motion-glow: #d4af372a;
+}
+
+[data-reveal] { --reveal-offset: 0 0; --reveal-scale: 1; }
+[data-reveal="up"] { --reveal-offset: 0 var(--motion-distance); }
+[data-reveal="left"] { --reveal-offset: calc(-1 * var(--motion-distance)) 0; }
+[data-reveal="right"] { --reveal-offset: var(--motion-distance) 0; }
+[data-reveal="scale"] { --reveal-scale: .97; }
+[data-reveal="text"] { --reveal-offset: 0 .35em; }
+[data-stagger] > :nth-child(2) { --motion-order: 1; }
+[data-stagger] > :nth-child(3) { --motion-order: 2; }
+[data-stagger] > :nth-child(n+4) { --motion-order: 3; }
+
+@keyframes motion-reveal {
+  from { opacity: 0; translate: var(--reveal-offset); scale: var(--reveal-scale); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-revealing]:not(:focus-within, :target, :has(:target)) {
+    animation: motion-reveal var(--motion-reveal) var(--motion-entrance)
+      calc(min(var(--motion-order, 0), var(--motion-stagger-limit, 2)) * var(--motion-stagger)) backwards;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root { --motion-stagger-limit: 3; }
+}
+
+@media (width < 48rem) {
+  :root { --motion-distance: 12px; --motion-stagger: 50ms; }
+  :is([data-reveal="left"], [data-reveal="right"]) { --reveal-offset: 0 var(--motion-distance); }
+}
+
+.hero-circuit {
+  position: absolute;
+  container-type: size;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: min(68%, 66rem);
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--color-gold);
+}
+.circuit-stage {
+  /* Match the original SVG viewBox's centered slice at every hero size. */
+  --circuit-unit: max(calc(100cqw / 734), calc(100cqh / 560));
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(734 * var(--circuit-unit));
+  height: calc(560 * var(--circuit-unit));
+  transform: translate(-50%, -50%);
+}
+.hero-circuit svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.circuit-halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 24% 62%, #d4af3713, transparent 62%);
+}
+.circuit-traces { opacity: .18; }
+.hero-content { z-index: 1; }
+.circuit-nodes { position: absolute; inset: 0; opacity: .48; }
+.circuit-pulse {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(48 * var(--circuit-unit));
+  height: calc(1.5 * var(--circuit-unit));
+  margin: calc(-.75 * var(--circuit-unit)) 0 0 calc(-24 * var(--circuit-unit));
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0;
+}
+
+@keyframes hero-enter {
+  from { opacity: var(--hero-opacity, .58); translate: 0 var(--hero-distance, 10px); }
+}
+@keyframes circuit-drift {
+  from { opacity: .35; transform: translate(-2%, 3%) scale(.96); }
+}
+@keyframes circuit-travel {
+  15%, 78% { opacity: .65; }
+}
+@keyframes circuit-float {
+  from { transform: translateY(5px); opacity: .18; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-enter]:not(:focus-within) {
+    animation: hero-enter var(--motion-hero) var(--motion-entrance) var(--hero-delay, 0ms) backwards;
+  }
+  .hero h1 { --hero-opacity: 1; --hero-delay: 40ms; }
+  .hero-copy { --hero-opacity: .72; --hero-delay: 100ms; }
+  .hero-actions .button { --hero-opacity: .76; --hero-delay: 150ms; }
+  .hero-actions .button + .button { --hero-delay: 210ms; }
+  .hero h1 span { --hero-opacity: .85; --hero-distance: 4px; animation: hero-enter var(--motion-hero) var(--motion-entrance); }
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #080808;
+    opacity: 0;
+    pointer-events: none;
+    animation: hero-art-enter var(--motion-hero) var(--motion-entrance);
+  }
+  .hero[data-circuit-running] .circuit-halo { animation: circuit-drift 3.8s var(--motion-entrance); }
+  .hero[data-circuit-running] .circuit-pulse {
+    --pulse-delay: .25s;
+    animation: var(--circuit-path) 3.4s linear var(--pulse-delay),
+      circuit-travel 3.4s linear var(--pulse-delay);
+  }
+  .hero[data-circuit-running] .circuit-pulse + .circuit-pulse { --pulse-delay: .75s; }
+  .hero[data-circuit-running] .circuit-nodes { animation: circuit-float 3.8s var(--motion-entrance); }
+  .hero[data-circuit-paused] :is(.circuit-halo, .circuit-pulse, .circuit-nodes) { animation-play-state: paused; }
+}
+
+@keyframes hero-art-enter {
+  from { opacity: .24; }
+}
+
+@media (width < 48rem) {
+  .hero-circuit { width: 100%; bottom: auto; height: 28rem; }
+  .circuit-traces { opacity: .12; }
+  .circuit-pulse + .circuit-pulse { display: none; }
+  [data-hero-enter] { --hero-distance: 6px; }
+  .hero-actions .button + .button { --hero-delay: 175ms; }
+}
+
+[data-image-zoom] { overflow: hidden; }
+[data-spotlight] { position: relative; }
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(220px circle at var(--spot-x, 50%) var(--spot-y, 50%), #d4af3720, transparent 90%);
+}
+[data-lift]:focus-within { border-color: #b99b4e; box-shadow: 0 5px 16px var(--motion-glow); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-lift] {
+    transition: transform var(--motion-medium) var(--motion-entrance),
+      border-color var(--motion-normal), box-shadow var(--motion-normal);
+  }
+  [data-lift]:focus-within { transform: translateY(calc(-1 * var(--motion-lift))); }
+  [data-image-zoom] > img { transition: transform var(--motion-slow) var(--motion-entrance); }
+  .motion-icon, :is(.button, .service-link) svg {
+    transition: transform var(--motion-medium) var(--motion-entrance), color var(--motion-normal);
+  }
+  :is(.button, .service-link):focus-visible svg,
+  [data-lift]:focus-within .motion-icon { transform: translateY(-2px) scale(1.06); }
+  :is(.benefits, .process) [data-revealing] .motion-icon {
+    animation: icon-settle var(--motion-reveal) var(--motion-entrance);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-lift]:hover {
+      transform: translateY(calc(-1 * var(--motion-lift)));
+      border-color: #b99b4e;
+      box-shadow: 0 8px 20px var(--motion-glow);
+    }
+    [data-spotlight]::after { transition: opacity var(--motion-normal); }
+    [data-spotlight][data-spotlit]::after { opacity: 1; }
+    :is([data-image-zoom]:hover, [data-lift]:hover [data-image-zoom]) > img { transform: scale(1.035); }
+    :is(.button, .service-link):hover svg, [data-lift]:hover .motion-icon {
+      transform: translateY(-2px) scale(1.06);
+    }
+  }
+}
+
+@keyframes icon-settle {
+  from { transform: scale(.9) rotate(-7deg); }
+}
+
+.site-header[data-scrolled] {
+  background-color: #11110f;
+  border-bottom-color: #d4af3755;
+  box-shadow: 0 4px 20px #08080826;
+}
+.mobile-menu nav { background-color: #11110f; border-bottom-color: #d4af3755; }
+@supports (backdrop-filter: blur(1px)) {
+  .site-header[data-scrolled], .mobile-menu nav {
+    background-color: #11110ff0;
+    backdrop-filter: blur(10px);
+  }
+}
+
+.site-header nav a[aria-current="location"] { color: var(--color-gold-light); }
+.desktop-nav a { position: relative; }
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .35rem;
+  height: 1px;
+  background: var(--color-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.desktop-nav a:is([aria-current], :hover, :focus-visible)::after { transform: scaleX(1); }
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--color-gold);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+@keyframes scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: scroll(root block)) {
+  .scroll-progress { animation: scroll-progress auto linear both; }
+  /* Keep the timeline out of the shorthand emitted by the CSS optimizer. */
+  .site-header .scroll-progress { animation-timeline: scroll(root block); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: background-color var(--motion-normal), border-color var(--motion-normal), box-shadow var(--motion-normal);
+  }
+  .desktop-nav a::after { transition: transform var(--motion-normal) var(--motion-entrance); }
+
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: var(--motion-normal); }
+}
+
+:is(.button-gold, .button-black):not(:disabled):focus-visible {
+  box-shadow: 0 3px 14px var(--motion-glow);
+}
+
+.faq details[open] .faq-indicator { rotate: 180deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button-gold, .button-black):not(:disabled) {
+    position: relative;
+    overflow: hidden;
+  }
+  :is(.button-gold, .button-black):not(:disabled)::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 48%;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent, #fff5d957, transparent);
+    transform: translateX(-135%) skewX(-14deg);
+  }
+  :is(.button-gold, .button-black):not(:disabled):focus-visible::after {
+    animation: button-shine var(--motion-slow) var(--motion-standard);
+  }
+
+  .faq-indicator { transition: rotate var(--motion-normal) var(--motion-entrance); }
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) {
+    .faq details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size var(--motion-medium) var(--motion-entrance),
+        opacity var(--motion-normal), content-visibility var(--motion-medium) allow-discrete;
+    }
+    .faq details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+  @supports not (selector(::details-content) and (interpolate-size: allow-keywords)) {
+    .faq details[open] p { animation: faq-enter var(--motion-normal) var(--motion-standard); }
+  }
+
+  .whatsapp-float { transition: background-color var(--motion-fast), box-shadow var(--motion-normal); }
+  .whatsapp-float img { transition: transform var(--motion-medium) var(--motion-entrance); }
+  .whatsapp-float[data-motion-arrived] img { animation: whatsapp-arrive var(--motion-hero) var(--motion-entrance); }
+  .whatsapp-float:focus-visible img { transform: scale(1.07); }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.button-gold, .button-black):not(:disabled):hover { box-shadow: 0 3px 14px var(--motion-glow); }
+    :is(.button-gold, .button-black):not(:disabled):hover::after {
+      animation: button-shine var(--motion-slow) var(--motion-standard);
+    }
+    .whatsapp-float:hover { box-shadow: 0 5px 18px var(--motion-glow); }
+    .whatsapp-float:hover img { transform: scale(1.07); }
+  }
+}
+
+.whatsapp-float:focus-visible { box-shadow: 0 5px 18px var(--motion-glow); }
+.site-footer a { transition: color var(--motion-fast); }
+
+@keyframes button-shine {
+  25%, 70% { opacity: 1; }
+  to { transform: translateX(280%) skewX(-14deg); }
+}
+@keyframes faq-enter {
+  from { opacity: .45; }
+}
+@keyframes whatsapp-arrive {
+  0% { opacity: .55; scale: .9; }
+  55% { scale: 1.08; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+}

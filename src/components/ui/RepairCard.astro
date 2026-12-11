@@ -26,11 +26,13 @@ const dateLabel = completion && Number.isFinite(completion.valueOf())
 const Heading = detailed ? 'h2' : 'h3';
 const inquiry = whatsappUrl(number, repairMessage(title));
 ---
-<article class="repair-card" id={detailed ? slug : undefined} data-repair-category={category}>
+<article class="repair-card" id={detailed ? slug : undefined} data-repair-category={category} data-reveal="up" data-lift>
   <div class:list={['repair-media', { 'repair-media-pair': photos.length === 2 }]}>
     {photos.map(({ image, label }) => (
       <figure>
-        <img src={asset(image.src)} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <div data-image-zoom>
+          <img src={asset(image.src)} alt={image.alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        </div>
         {label && <figcaption>{label}</figcaption>}
       </figure>
     ))}
@@ -49,7 +51,9 @@ const inquiry = whatsappUrl(number, repairMessage(title));
     {detailed && !!gallery?.length && (
       <div class="repair-extra-photos">
         {gallery.map(({ src, alt, width, height }) => (
-          <img src={asset(src)} {alt} {width} {height} loading="lazy" decoding="async" />
+          <div data-image-zoom>
+            <img src={asset(src)} {alt} {width} {height} loading="lazy" decoding="async" />
+          </div>
         ))}
       </div>
     )}
@@ -73,6 +77,7 @@ const inquiry = whatsappUrl(number, repairMessage(title));
   }
   .repair-media-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .repair-media figure { display: grid; min-width: 0; background: var(--paper); }
+  .repair-media figure > div { align-self: start; }
   .repair-media img { width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; }
   .repair-media-pair img { aspect-ratio: .825; object-fit: contain; background: #232321; }
   .repair-media figcaption { padding: .35rem .7rem; color: var(--copy); font-size: .85rem; }
@@ -84,6 +89,7 @@ const inquiry = whatsappUrl(number, repairMessage(title));
   .repair-details dt { font-weight: 700; }
   .repair-details dd { color: var(--copy); }
   .repair-extra-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; width: 100%; }
-  .repair-extra-photos img { width: 100%; aspect-ratio: 1.5; object-fit: cover; border-radius: .25rem; }
+  .repair-extra-photos > div { border-radius: .25rem; }
+  .repair-extra-photos img { width: 100%; aspect-ratio: 1.5; object-fit: cover; }
   .repair-body .service-link { margin-top: auto; }
 </style>

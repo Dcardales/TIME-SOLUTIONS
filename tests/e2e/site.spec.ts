@@ -155,6 +155,40 @@ for (const width of responsiveWidths) {
   });
 }
 
+test('el flotante espera al final del desplazamiento para volver a mostrarse', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto(projectUrl);
+  const floating = page.locator('.whatsapp-float');
+  await expect(floating).toBeVisible();
+
+  const result = await floating.evaluate(async (shortcut) => {
+    const obstacle = document.querySelector('.hero-actions .button-gold') as HTMLElement;
+    const bounds = shortcut.getBoundingClientRect();
+    const originalStyle = obstacle.style.cssText;
+    const afterScrollFrame = async (y: number) => {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      return shortcut.hasAttribute('data-clear');
+    };
+    try {
+      Object.assign(obstacle.style, {
+        position: 'fixed',
+        top: `${bounds.top}px`,
+        left: `${bounds.left}px`,
+      });
+      const duringCollision = await afterScrollFrame(1);
+      obstacle.style.cssText = originalStyle;
+      const duringClearGap = await afterScrollFrame(2);
+      return { duringCollision, duringClearGap };
+    } finally {
+      obstacle.style.cssText = originalStyle;
+    }
+  });
+
+  expect(result).toEqual({ duringCollision: false, duringClearGap: false });
+  await expect(floating).toBeVisible();
+});
+
 test('orientación horizontal y espacio táctil para WhatsApp', async ({ page }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   await page.goto(projectUrl);

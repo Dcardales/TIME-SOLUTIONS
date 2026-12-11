@@ -9,6 +9,6 @@ const { label, title, id, description } = Astro.props;
 ---
 <div class="section-heading">
   <p class="eyebrow">{label}</p>
-  <h2 id={id}>{title}</h2>
+  <h2 id={id} data-reveal="text">{title}</h2>
   {description && <p class="section-description">{description}</p>}
 </div>

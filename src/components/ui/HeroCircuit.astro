@@ -1,0 +1,65 @@
+---
+type Point = readonly [number, number];
+
+const pulseRoutes = [
+  [[0, 118], [158, 118], [221, 55], [456, 55], [509, 108], [631, 108]],
+  [[18, 462], [210, 462], [294, 378], [495, 378], [549, 324], [734, 324]],
+] as const;
+const staticTraces = [
+  'M0 148h171l65-65h180',
+  'M0 495h223l86-86h128l47 47h250',
+  'M343 560v-61l47-47h41',
+  'M584 0v66l45 45v74l51 51h54',
+];
+
+function pulseKeyframes(points: readonly Point[], index: number) {
+  let distance = 0;
+  let angle = 0;
+  const stops = points.map(([x, y], i) => {
+    const next = points[i + 1];
+    const stop = { x, y, distance, incoming: angle, outgoing: angle };
+    if (next) {
+      const dx = next[0] - x;
+      const dy = next[1] - y;
+      distance += Math.hypot(dx, dy);
+      angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      stop.outgoing = angle;
+    }
+    return stop;
+  });
+
+  const frames = stops.map(({ x, y, distance: traveled, incoming, outgoing }, i) => {
+    const offset = traveled / distance * 100;
+    const position = `translate(calc(${x} * var(--circuit-unit)),calc(${y} * var(--circuit-unit)))`;
+    const frame = (progress: number, rotation: number) =>
+      `${progress.toFixed(2)}%{transform:${position} rotate(${rotation}deg)}`;
+    // Turn the short light segment at the corner without rotating along straight runs.
+    if (i > 0 && offset < 100 && incoming !== outgoing) {
+      return frame(offset - .35, incoming) + frame(offset + .35, outgoing);
+    }
+    return frame(offset, outgoing);
+  });
+  return `@keyframes circuit-path-${index}{${frames.join('')}}`;
+}
+---
+<div class="hero-circuit" aria-hidden="true">
+  <div class="circuit-halo"></div>
+  <div class="circuit-stage">
+    <svg class="circuit-traces" viewBox="0 0 734 560" fill="none" stroke="currentColor" focusable="false">
+      {pulseRoutes.map((points) => <path d={`M${points.map((point) => point.join(' ')).join('L')}`} />)}
+      {staticTraces.map((d) => <path {d} />)}
+    </svg>
+    {pulseRoutes.map((_, index) => (
+      <div class="circuit-pulse" style={`--circuit-path: circuit-path-${index}`}></div>
+    ))}
+    <div class="circuit-nodes">
+      <svg viewBox="0 0 734 560" fill="#d4af3738" stroke="currentColor" focusable="false">
+        <circle cx="631" cy="108" r="4" />
+        <circle cx="416" cy="83" r="3" />
+        <circle cx="294" cy="378" r="4" />
+        <circle cx="431" cy="452" r="3" />
+      </svg>
+    </div>
+  </div>
+</div>
+<style is:inline set:html={pulseRoutes.map(pulseKeyframes).join('')} />

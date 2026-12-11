@@ -300,7 +300,10 @@ test('el flotante cambia de tamaño y cede lugar a los controles del portafolio'
   await sound.evaluate((category) => {
     window.scrollTo({ top: scrollY + category.getBoundingClientRect().bottom + 35 - innerHeight, behavior: 'instant' });
   });
-  await expect.poll(() => sound.evaluate((category) => category.getBoundingClientRect().bottom)).toBeCloseTo(533, 0);
+  // WebKit can round the scroll offset independently of the fractional chip bounds.
+  await expect.poll(() => sound.evaluate((category) =>
+    Math.abs(category.getBoundingClientRect().bottom - (innerHeight - 35)),
+  )).toBeLessThan(1);
   const chip = (await sound.boundingBox())!;
   const circle = (await shortcut.boundingBox())!;
   const x = (circle.x + Math.min(chip.x + chip.width, circle.x + circle.width)) / 2;

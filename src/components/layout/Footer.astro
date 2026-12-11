@@ -14,12 +14,12 @@ const repairsUrl = asset('reparaciones/');
 ---
 <footer class="site-footer">
   <div class="shell">
-    <div class="footer-grid">
-      <div>
+    <div class="footer-grid" data-stagger>
+      <div data-reveal="fade">
         <Brand {home} />
         <p>Reparación, mantenimiento y seguridad electrónica para hogares y negocios.</p>
       </div>
-      <nav aria-label="Navegación del pie de página">
+      <nav aria-label="Navegación del pie de página" data-reveal="fade">
         <h2>Explora</h2>
         <a href={`${home}#inicio`}>Inicio</a>
         <a href={`${home}#servicios`}>Servicios</a>
@@ -27,12 +27,12 @@ const repairsUrl = asset('reparaciones/');
         <a href={repairsUrl} aria-current={Astro.url.pathname === repairsUrl ? 'page' : undefined}>Reparaciones</a>
         <a href={`${home}#contacto`}>Contacto</a>
       </nav>
-      <nav aria-label="Servicios principales">
+      <nav aria-label="Servicios principales" data-reveal="fade">
         <h2>Servicios principales</h2>
         {services.slice(0, 4).map(({ id, title }) => <a href={`${home}#${id}`}>{title}</a>)}
       </nav>
       {(contactItems.length > 0 || site.socials.length > 0) &&
-        <div>
+        <div data-reveal="fade">
           <h2>Datos de contacto</h2>
           {contactItems.map(({ label, text, href }) => href
             ? <a href={href}>{label} · {text}</a>

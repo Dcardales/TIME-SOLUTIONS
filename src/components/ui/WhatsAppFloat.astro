@@ -21,6 +21,7 @@ const { href } = Astro.props;
       .filter((element) => !shortcut.contains(element));
     const targets = [...content, ...controls];
     let scheduledFrame = 0;
+    let scrollIdleTimer: number | undefined;
 
     function updateShortcutVisibility() {
       if (!shortcut) return;
@@ -47,7 +48,22 @@ const { href } = Astro.props;
           && rect.top < bounds.bottom + clearance && rect.bottom > bounds.top - clearance);
       });
 
-      shortcut.toggleAttribute('data-clear', !hasCollision);
+      if (hasCollision) {
+        shortcut.removeAttribute('data-clear');
+      } else if (scrollIdleTimer === undefined) {
+        shortcut.setAttribute('data-clear', '');
+        shortcut.setAttribute('data-motion-arrived', '');
+      }
+    }
+
+    function handleScroll() {
+      window.clearTimeout(scrollIdleTimer);
+      // Brief gaps between elements during scrolling should not reveal the shortcut.
+      scrollIdleTimer = window.setTimeout(() => {
+        scrollIdleTimer = undefined;
+        scheduleVisibilityUpdate();
+      }, 180);
+      scheduleVisibilityUpdate();
     }
 
     function scheduleVisibilityUpdate() {
@@ -62,13 +78,16 @@ const { href } = Astro.props;
     const resize = new ResizeObserver(scheduleVisibilityUpdate);
     resize.observe(shortcut);
     resize.observe(document.body);
-    window.addEventListener('scroll', scheduleVisibilityUpdate, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', scheduleVisibilityUpdate, { passive: true });
     window.visualViewport?.addEventListener('resize', scheduleVisibilityUpdate, { passive: true });
     document.addEventListener('change', scheduleVisibilityUpdate);
     document.addEventListener('toggle', scheduleVisibilityUpdate, true);
     document.addEventListener('focusin', scheduleVisibilityUpdate);
     document.addEventListener('focusout', scheduleVisibilityUpdate);
+    document.addEventListener('animationend', (event) => {
+      if (event.animationName === 'motion-reveal') scheduleVisibilityUpdate();
+    });
     scheduleVisibilityUpdate();
   }
 </script>

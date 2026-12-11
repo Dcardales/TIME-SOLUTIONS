@@ -8,9 +8,9 @@ const benefits = [
 ];
 ---
 <section class="benefits" aria-label="Características del servicio">
-  <ul class="shell benefits-grid">
+  <ul class="shell benefits-grid" data-stagger>
     {benefits.map(({ icon: Icon, label }) => (
-      <li><Icon size={25} stroke-width={1.6} aria-hidden="true" /><span>{label}</span></li>
+      <li data-reveal="up"><Icon class="motion-icon" size={25} stroke-width={1.6} aria-hidden="true" /><span>{label}</span></li>
     ))}
   </ul>
 </section>

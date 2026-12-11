@@ -20,7 +20,7 @@ import { services } from '../../data/services';
       )}
       {number && <p class="privacy-note">Tus datos solo se incluyen en el mensaje que revisas en WhatsApp.</p>}
     </div>
-    <form class="quote-form" data-number={number} aria-labelledby="quote-title">
+    <form class="quote-form" data-reveal="scale" data-number={number} aria-labelledby="quote-title">
       <h3 id="quote-title">Solicitud de cotización</h3>
       {!number && (
         <p id="quote-unavailable" class="status-note"><Info size={20} aria-hidden="true" /> El canal de WhatsApp aún está pendiente de habilitación.</p>

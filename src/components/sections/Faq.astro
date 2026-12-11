@@ -1,17 +1,16 @@
 ---
-import { Plus, Minus } from '@lucide/astro';
+import { ChevronDown } from '@lucide/astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 import { faq } from '../../data/faq';
 ---
 <section class="section faq" id="preguntas" aria-labelledby="faq-title">
   <div class="shell faq-grid">
     <SectionTitle label="Antes de cotizar" title="Preguntas frecuentes" id="faq-title" />
-    <div class="faq-list">
+    <div class="faq-list" data-stagger>
       {faq.map(({ question, answer }) => (
-        <details name="preguntas">
+        <details name="preguntas" data-reveal="fade">
           <summary>{question}
-            <Plus class="faq-plus" size={20} aria-hidden="true" />
-            <Minus class="faq-minus" size={20} aria-hidden="true" />
+            <ChevronDown class="faq-indicator" size={20} aria-hidden="true" />
           </summary>
           <p>{answer}</p>
         </details>

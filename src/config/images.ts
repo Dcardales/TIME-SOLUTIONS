@@ -48,7 +48,7 @@ export const images: {
     main: { path: 'images/workbench-900.webp', width: 900, height: 600 },
     position: 'center',
     alt: 'Banco de reparación electrónica con lupa, multímetro y herramientas junto a un panel',
-    caption: 'Fotografía ilustrativa de un banco de reparación electrónica',
+    caption: 'banco de reparación electrónica',
   },
   services: {
     televisores: {

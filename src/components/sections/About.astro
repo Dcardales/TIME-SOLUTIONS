@@ -7,16 +7,18 @@ const { main, alt, caption, position } = images.about;
 ---
 <section class="section about" id="nosotros" aria-labelledby="about-title" tabindex="-1">
   <div class="shell about-grid">
-    <figure>
-      <img src={asset(main.path)}
-        srcset={imageSrcset(images.about)}
-        sizes="(min-width: 64rem) 45vw, 100vw" width={main.width} height={main.height} style={{ objectPosition: position }}
-        {alt} loading="lazy" decoding="async" />
+    <figure data-reveal="left">
+      <div data-image-zoom>
+        <img src={asset(main.path)}
+          srcset={imageSrcset(images.about)}
+          sizes="(min-width: 64rem) 45vw, 100vw" width={main.width} height={main.height} style={{ objectPosition: position }}
+          {alt} loading="lazy" decoding="async" />
+      </div>
       <figcaption>{caption}</figcaption>
     </figure>
     <div class="about-copy">
       <SectionTitle label="Sobre TIME SOLUTIONS" title="Cada solución empieza por entender la falla" id="about-title" />
-      <p>Somos un negocio de electrónica y multiservicios. Ayudamos a hogares y negocios con el diagnóstico, la reparación y el mantenimiento de sus equipos, así como con la instalación de sistemas de seguridad.</p>
+      <p data-reveal="right">Somos un negocio de electrónica y multiservicios. Ayudamos a hogares y negocios con el diagnóstico, la reparación y el mantenimiento de sus equipos, así como con la instalación de sistemas de seguridad.</p>
       <ul>
         <li><CircleCheck size={19} aria-hidden="true" /> Escuchamos lo que necesitas.</li>
         <li><CircleCheck size={19} aria-hidden="true" /> Revisamos el equipo o los requerimientos de la instalación.</li>

@@ -46,7 +46,7 @@ const filterOptions = [['', 'Todas'], ...categories] as const;
                   <p role="status"></p>
                 </div>
               )}
-              <div class="repair-grid" id="repair-list">
+              <div class="repair-grid" id="repair-list" data-stagger>
                 {repairs.map((repair, index) => <RepairCard {repair} detailed eager={index === 0} />)}
               </div>
             </>
