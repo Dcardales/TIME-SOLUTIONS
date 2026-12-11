@@ -3,21 +3,23 @@ import { MessageCircle, ChevronDown } from '@lucide/astro';
 import { asset } from '../../utils/assets';
 import { images, imageSrcset } from '../../config/images';
 import { site } from '../../config/site';
-const { desktop, mobile, alt } = images.hero;
+const { desktop, mobile } = images.hero;
 ---
 <section class="hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
   <div class="hero-art" style={`--hero-desktop-position: ${desktop.position}; --hero-mobile-position: ${mobile.position}`}>
-    <picture>
+    <span class="sr-only hero-alt-mobile" role="img" aria-label={mobile.alt}></span>
+    <span class="sr-only hero-alt-desktop" role="img" aria-label={desktop.alt}></span>
+    <picture aria-hidden="true">
       <source
         media="(width < 48rem)"
         srcset={imageSrcset(mobile)}
-        sizes="(min-width: 24rem) 24rem, 100vw" width={mobile.main.width} height={mobile.main.height}
+        sizes="(min-width: 31rem) 31rem, 100vw" width={mobile.main.width} height={mobile.main.height}
       />
       <img
         src={asset(desktop.main.path)}
         srcset={imageSrcset(desktop)}
-        sizes="(min-width: 64rem) 24rem, 20rem"
-        width={desktop.main.width} height={desktop.main.height} {alt}
+        sizes="(min-width: 64rem) and (max-height: 46rem) min(49vw, calc(72vh + 1rem)), (min-width: 79.6rem) 39rem, 49vw"
+        width={desktop.main.width} height={desktop.main.height} alt=""
         fetchpriority="high"
       />
     </picture>

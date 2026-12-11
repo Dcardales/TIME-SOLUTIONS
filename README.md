@@ -93,7 +93,8 @@ Quedan pendientes el consentimiento para publicar el WhatsApp personal del propi
 
 Edita [src/config/images.ts](src/config/images.ts) y coloca las variantes WebP en `public/images/`. Las rutas de la configuración son relativas a `public/` y `asset()` les añade la base cuando el sitio se publica bajo `/TIME-SOLUTIONS/`.
 
-- **Hero.** Actualiza `hero.desktop` y `hero.mobile`. Cada encuadre tiene una variante `small` y otra `main`. Registra el nombre, el ancho y el alto reales de cada archivo. Ajusta `position` con un valor CSS de `object-position` y describe la acción en `hero.alt`. La variante principal de escritorio también se usa al compartir el sitio.
+- **Hero.** Actualiza `hero.desktop` y `hero.mobile`. Cada encuadre tiene una variante `small` y otra `main`. Registra el nombre, el ancho y el alto reales de cada archivo. Ajusta `position` con un valor CSS de `object-position` y describe la acción en el campo `alt` de cada encuadre. La variante principal de escritorio también se usa al compartir el sitio.
+- **Alternativa móvil.** La toma cenital se conserva localmente en `public/images/originals/hero-003b-alternative/`. Para seleccionarla, sustituye los dos archivos móviles publicados por los WebP de esa carpeta y actualiza sus dimensiones (640 × 894 y 850 × 1187) y el texto alternativo en `hero.mobile`.
 - **Nosotros.** Actualiza las dos variantes de `about`, el texto alternativo y el pie. Describe el equipo visible y usa un pie ilustrativo mientras el propietario no confirme la procedencia.
 - **Servicios.** Actualiza la entrada del servicio en `images.services`. Las tarjetas se muestran en un formato aproximado de 2,05:1. Mantén las dimensiones reales, escribe un texto alternativo específico y ajusta `position` si hace falta mover el punto de encuadre.
 - **Fotografías nuevas.** Conserva la fuente intacta localmente en `public/images/originals/`. La carpeta está excluida de Git y de la salida estática. Confirma la autorización antes de publicar los originales o las variantes. Para registrar un trabajo en el portafolio, confirma autenticidad, autorización, tipo de servicio, problema, solución y resultado.
@@ -103,10 +104,10 @@ Edita [src/config/images.ts](src/config/images.ts) y coloca las variantes WebP e
 
 | Fuente local | Variante publicable | Dimensiones (px) | Bytes |
 | --- | --- | --- | ---: |
-| Técnico reparando un televisor abierto.webp | hero-640.webp | 640 × 1095 | 135 418 |
-| Técnico reparando un televisor abierto.webp | hero-900.webp | 900 × 1540 | 220 204 |
-| Técnico reparando un televisor abierto.webp | hero-mobile-640.webp | 640 × 996 | 122 362 |
-| Técnico reparando un televisor abierto.webp | hero-mobile-900.webp | 900 × 1401 | 198 748 |
+| Técnico reparando un televisor abierto.webp | hero-640.webp | 640 × 829 | 87 276 |
+| Técnico reparando un televisor abierto.webp | hero-900.webp | 900 × 1166 | 139 462 |
+| Técnico reparando un televisor abierto.webp | hero-mobile-640.webp | 640 × 822 | 86 280 |
+| Técnico reparando un televisor abierto.webp | hero-mobile-900.webp | 900 × 1156 | 138 822 |
 | Banco Moderno de Reparación Electrónica.webp | workbench-480.webp | 480 × 320 | 33 670 |
 | Banco Moderno de Reparación Electrónica.webp | workbench-900.webp | 900 × 600 | 96 034 |
 | Reparación de TV con lupa y multímetro.webp | services/televisores.webp | 520 × 258 | 41 652 |

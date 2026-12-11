@@ -13,6 +13,10 @@ interface ResponsiveImage {
   position: string;
 }
 
+interface HeroImage extends ResponsiveImage {
+  alt: string;
+}
+
 interface ServiceImage extends ImageFile {
   alt: string;
   position?: string;
@@ -21,22 +25,23 @@ interface ServiceImage extends ImageFile {
 type ServiceId = (typeof services)[number]['id'];
 
 export const images: {
-  hero: { desktop: ResponsiveImage; mobile: ResponsiveImage; alt: string };
+  hero: { desktop: HeroImage; mobile: HeroImage };
   about: ResponsiveImage & { alt: string; caption: string };
   services: Record<ServiceId, ServiceImage>;
 } = {
   hero: {
     desktop: {
-      small: { path: 'images/hero-640.webp', width: 640, height: 1095 },
-      main: { path: 'images/hero-900.webp', width: 900, height: 1540 },
-      position: '80% center',
+      small: { path: 'images/hero-640.webp', width: 640, height: 829 },
+      main: { path: 'images/hero-900.webp', width: 900, height: 1166 },
+      position: '62% 20%',
+      alt: 'Técnico con uniforme de TIME SOLUTIONS midiendo componentes de un televisor abierto',
     },
     mobile: {
-      small: { path: 'images/hero-mobile-640.webp', width: 640, height: 996 },
-      main: { path: 'images/hero-mobile-900.webp', width: 900, height: 1401 },
+      small: { path: 'images/hero-mobile-640.webp', width: 640, height: 822 },
+      main: { path: 'images/hero-mobile-900.webp', width: 900, height: 1156 },
       position: 'center',
+      alt: 'Técnico con visor y uniforme de TIME SOLUTIONS usando un multímetro sobre un televisor abierto',
     },
-    alt: 'Técnico con uniforme de TIME SOLUTIONS midiendo componentes de un televisor abierto',
   },
   about: {
     small: { path: 'images/workbench-480.webp', width: 480, height: 320 },
