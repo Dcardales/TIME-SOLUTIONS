@@ -2,7 +2,7 @@
 import { Clock3, MapPin, Menu, X, MessageCircle, Phone, ExternalLink } from '@lucide/astro';
 import Brand from '../ui/Brand.astro';
 import { site } from '../../config/site';
-import { contactItems, whatsapp } from '../../config/contact';
+import { contactItems } from '../../config/contact';
 import { asset } from '../../utils/assets';
 
 interface Props {
@@ -21,13 +21,12 @@ const links = [
 ];
 const quoteUrl = `${home}#contacto`;
 ---
-{(site.city || site.coverage || site.hours || phone || whatsapp || site.socials.length > 0) &&
+{(site.city || site.coverage || site.hours || phone || site.socials.length > 0) &&
   <div class="top-bar">
     <div class="shell top-bar-inner">
       {(site.city || site.coverage) && <span><MapPin size={15} />{site.city ?? site.coverage}</span>}
       {site.hours && <span class="top-secondary"><Clock3 size={15} />{site.hours}</span>}
       {phone && <a href={phone.href}><Phone size={15} />{phone.text}</a>}
-      {whatsapp && <a href={whatsapp}><MessageCircle size={15} />WhatsApp</a>}
       {site.socials.map(({ label, url }) => <a class="top-secondary" href={url}><ExternalLink size={15} />{label}</a>)}
     </div>
   </div>
