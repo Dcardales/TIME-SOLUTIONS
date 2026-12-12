@@ -67,7 +67,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   @apply inline-flex items-center justify-center gap-2.5 font-semibold;
   min-height: 3rem; padding: .65rem 1.05rem; border: 1px solid transparent; border-radius: .35rem;
   font-size: .9rem; line-height: 1.3; text-align: center;
-  transition: background-color .18s, border-color .18s, color .18s;
+  transition: background-color .18s, border-color .18s, color .18s, transform .15s;
 }
 .button svg, .benefits svg, .about-copy li svg, .status-note svg, .faq svg { flex: none; }
 .button-gold { @apply bg-gold text-primary-black; }

@@ -234,9 +234,14 @@
     transition: background-color var(--motion-normal), border-color var(--motion-normal), box-shadow var(--motion-normal);
   }
   .desktop-nav a::after { transition: transform var(--motion-normal) var(--motion-entrance); }
+  .mobile-menu[open] nav { animation: mobile-menu-enter var(--motion-normal) var(--motion-entrance) both; }
 
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: var(--motion-normal); }
+}
+
+@keyframes mobile-menu-enter {
+  from { opacity: 0; translate: 0 -8px; }
 }
 
 :is(.button-gold, .button-black):not(:disabled):focus-visible {
@@ -246,6 +251,9 @@
 .faq details[open] .faq-indicator { rotate: 180deg; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .service-link { transition: transform var(--motion-fast) var(--motion-standard); }
+  :is(.button, .service-link):not(:disabled):active { transform: scale(.97); }
+
   :is(.button-gold, .button-black):not(:disabled) {
     position: relative;
     overflow: hidden;
