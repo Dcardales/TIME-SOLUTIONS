@@ -4,6 +4,7 @@ import SectionTitle from '../ui/SectionTitle.astro';
 import { contactItems, number } from '../../config/contact';
 import { site } from '../../config/site';
 import { services } from '../../data/services';
+import { asset } from '../../utils/assets';
 ---
 <section class="section contact" id="contacto" aria-labelledby="contact-title" tabindex="-1">
   <div class="shell contact-grid">
@@ -13,7 +14,12 @@ import { services } from '../../data/services';
       {(contactItems.length > 0 || site.socials.length > 0) && (
         <dl class="contact-details">
           {contactItems.map(({ label, text, href }) => (
-            <div><dt>{label}</dt><dd>{href ? <a href={href}>{text}</a> : text}</dd></div>
+            <div><dt>{label}</dt><dd>{href
+              ? <a class={label === 'WhatsApp' ? 'contact-whatsapp' : undefined} href={href}>
+                  {label === 'WhatsApp' && <img src={asset('images/whatsapp.svg')} width="20" height="20" alt="" />}
+                  {text}
+                </a>
+              : text}</dd></div>
           ))}
           {site.socials.map(({ label, url }) => <div><dt>{label}</dt><dd><a href={url}>Visitar perfil</a></dd></div>)}
         </dl>

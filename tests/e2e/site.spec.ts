@@ -75,6 +75,9 @@ test('subruta, SEO y cotización con WhatsApp válido', async ({ page, request }
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('response', (response) => { if (!response.ok()) errors.push(`${response.status()} ${response.url()}`); });
   expect((await page.goto(projectUrl))?.status()).toBe(200);
+  await expect(page.locator('.top-bar a[href^="https://wa.me/"]')).toHaveCount(0);
+  await expect(page.locator('.contact-whatsapp')).toHaveText('+12025550142');
+  await expect(page.locator('.contact-whatsapp img')).toHaveAttribute('src', '/time-solutions-web/images/whatsapp.svg');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://example.invalid/time-solutions-web/');
   const robots = await request.get(`${projectUrl}robots.txt`);
   expect(await robots.text()).toContain('Sitemap: https://example.invalid/time-solutions-web/sitemap-index.xml');
